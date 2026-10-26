@@ -6,184 +6,421 @@
 
 @section('styles')
 <style>
-    .card {
-        background: #f4faf5;
-        border-radius: 18px;
-        padding: 24px;
-        box-shadow: 5px 5px 16px rgba(0, 70, 30, 0.07);
-        border: 1px solid #e1eee4;
+    .children-page {
+        --forest: #063c30;
+        --forest-2: #075b46;
+        --green: #07835e;
+        --mint: #36c99a;
+        --ink: #142336;
+        --muted: #718096;
+        --line: #e3e9ee;
+        --canvas: #f7f9fc;
+        color: var(--ink);
     }
 
-    .top-actions {
+    .children-page .children-toolbar {
         display: flex;
-        justify-content: flex-end;
-        margin-bottom: 20px;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-        background: #ffffff;
-        border-radius: 12px;
-        border: 1px solid #e0ede4;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 13px;
-    }
-
-    th {
-        background: #e3f0e6;
-        color: #245c3a;
-        text-align: left;
-        padding: 14px 12px;
-        font-weight: 700;
-        border-bottom: 2px solid #cfe0d3;
-    }
-
-    td {
-        padding: 12px;
-        border-bottom: 1px solid #e8f1eb;
-        color: #3b5042;
-        vertical-align: middle;
-    }
-
-    tr:hover td {
-        background: #f7fbf8;
-    }
-
-    .child-code {
-        font-weight: 700;
-        color: #1f5d34;
-        font-family: monospace;
-        font-size: 13px;
-    }
-
-    .status-badge {
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 12px;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-    }
-
-    .status-active { background: #d3f3db; color: #1e7033; }
-    .status-inactive { background: #fcdbd9; color: #9a2820; }
-
-    .actions {
-        display: flex;
-        gap: 6px;
         align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
     }
 
-    .action-btn {
-        padding: 6px 10px;
-        border-radius: 6px;
-        font-size: 12px;
-        font-weight: 600;
+    .children-page .children-summary {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .children-page .add-child-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border: 1px solid var(--green);
+        border-radius: 9px;
+        background: var(--green);
+        color: #fff;
         text-decoration: none;
-        border: none;
-        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background .2s ease, transform .2s ease;
     }
 
-    .view-btn { background: #eaf4ed; color: #2f7045; }
-    .view-btn:hover { background: #dceee1; }
+    .children-page .add-child-btn:hover {
+        background: var(--forest);
+        border-color: var(--forest);
+        transform: translateY(-1px);
+    }
 
-    .edit-btn { background: #edf4fe; color: #2a6496; }
-    .edit-btn:hover { background: #d9e8fb; }
+    .children-page .children-card {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(20, 35, 54, .045);
+    }
 
-    .del-btn { background: #fbeaea; color: #b33a3a; }
-    .del-btn:hover { background: #f7dada; }
+    .children-page .table-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 22px;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+    }
 
-    .empty {
+    .children-page .table-heading h2 {
+        margin: 0;
+        color: var(--forest);
+        font-size: 16px;
+        font-weight: 750;
+    }
+
+    .children-page .table-heading p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .children-page .children-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #e9fbf3;
+        color: var(--forest-2);
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .children-page .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .children-page table {
+        width: 100%;
+        min-width: 1120px;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 13px;
+    }
+
+    .children-page thead th {
+        padding: 14px 13px;
+        background: #f5faf8;
+        color: #52665f;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: .045em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .children-page tbody td {
+        padding: 13px;
+        color: #3b4b59;
+        vertical-align: middle;
+        border-bottom: 1px solid #edf1f4;
+    }
+
+    .children-page tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .children-page tbody tr:hover td {
+        background: #f8fcfa;
+    }
+
+    .children-page .child-profile {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 180px;
+    }
+
+    .children-page .child-avatar,
+    .children-page .child-avatar-placeholder {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #d8f4e8;
+    }
+
+    .children-page .child-avatar-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9fbf3;
+        color: var(--forest-2);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .children-page .child-name {
+        color: var(--ink);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .children-page .child-code {
+        display: inline-block;
+        padding: 5px 8px;
+        border-radius: 6px;
+        background: #f0f6f4;
+        color: var(--forest-2);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .children-page .secondary-text {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .children-page .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .children-page .status-active {
+        background: #e4f8ef;
+        color: #08734e;
+    }
+
+    .children-page .status-inactive {
+        background: #fff0ef;
+        color: #b42318;
+    }
+
+    .children-page .actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .children-page .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 9px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 750;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background .15s ease, border-color .15s ease;
+    }
+
+    .children-page .view-btn {
+        background: #e9fbf3;
+        color: var(--forest-2);
+    }
+
+    .children-page .view-btn:hover {
+        background: #d8f5e8;
+    }
+
+    .children-page .edit-btn {
+        background: #edf4fe;
+        color: #285e91;
+    }
+
+    .children-page .edit-btn:hover {
+        background: #dceafe;
+    }
+
+    .children-page .id-btn {
+        background: #f4edf9;
+        color: #75419a;
+    }
+
+    .children-page .id-btn:hover {
+        background: #eadcf5;
+    }
+
+    .children-page .del-btn {
+        background: #fff0ef;
+        color: #b42318;
+    }
+
+    .children-page .del-btn:hover {
+        background: #ffe0dd;
+    }
+
+    .children-page .empty-state {
+        padding: 64px 20px;
         text-align: center;
-        padding: 50px 20px;
-        color: #7b887f;
+    }
+
+    .children-page .empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: #e9fbf3;
+        color: var(--forest-2);
+        font-size: 25px;
+    }
+
+    .children-page .empty-state h3 {
+        margin: 0 0 8px;
+        color: var(--forest);
+        font-size: 17px;
+    }
+
+    .children-page .empty-state p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+        .children-page .children-toolbar {
+            align-items: stretch;
+        }
+
+        .children-page .add-child-btn {
+            width: 100%;
+        }
+
+        .children-page .table-heading {
+            padding: 16px;
+        }
     }
 </style>
 @endsection
 
 @section('content')
-<div class="top-actions">
-    <a href="{{ route('children.create') }}" class="btn btn-primary">
-        + Add New Child
-    </a>
-</div>
+<div class="children-page">
+    <div class="children-toolbar">
+        <p class="children-summary">
+            Review child profiles, school details, status, and available actions.
+        </p>
 
-<div class="card">
-    <div class="table-wrapper">
-        @if($children->count() > 0)
-            <table>
-                <thead>
-                    <tr>
-                        <th>Photo</th>
-                        <th>Child Code</th>
-                        <th>Full Name</th>
-                        <th>Date of Birth</th>
-                        <th>Gender</th>
-                        <th>School</th>
-                        <th>Grade</th>
-                        <th>District / GN</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($children as $child)
-                        <tr>
-                            <td>
-                                @if($child->profile_photo)
-                                    <img
-                                        src="{{ asset('storage/' . $child->profile_photo) }}"
-                                        alt="{{ $child->first_name }}"
-                                        style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid #dcece1;"
-                                    >
-                                @else
-                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #e4f2e8; color: #2e7d4f; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">
-                                        {{ strtoupper(substr($child->first_name, 0, 1)) }}
-                                    </div>
-                                @endif
-                            </td>
-                            <td>
-                                <span class="child-code">{{ $child->child_code }}</span>
-                            </td>
-                            <td>
-                                <strong>{{ $child->first_name }} {{ $child->middle_name }} {{ $child->last_name }}</strong>
-                            </td>
-                            <td>{{ $child->date_of_birth?->format('d M Y') ?? '-' }}</td>
-                            <td>{{ ucfirst($child->gender ?? '-') }}</td>
-                            <td>{{ $child->school_name ?? '-' }}</td>
-                            <td>{{ $child->grade ?? '-' }}</td>
-                            <td>{{ $child->district ?? '-' }} <br><small style="color:#777;">{{ $child->gn_division ?? '' }}</small></td>
-                            <td>
-                                <span class="status-badge {{ $child->status === 'active' ? 'status-active' : 'status-inactive' }}">
-                                    {{ ucfirst($child->status) }}
-                                </span>
-                            </td>
-                            <td>
-                                <div class="actions">
-                                    <a href="{{ route('children.show', $child) }}" class="action-btn view-btn">View</a>
-                                    <a href="{{ route('children.edit', $child) }}" class="action-btn edit-btn">Edit</a>
-                                    <a href="{{ route('children.qr.show', $child) }}" class="action-btn" style="background:#f4edf8; color:#783f98;">ID Card</a>
-                                    <form method="POST" action="{{ route('children.destroy', $child) }}" onsubmit="return confirm('Delete this child record?');" style="display:inline;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="action-btn del-btn">Delete</button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @else
-            <div class="empty">
-                <h3>No Children Registered</h3>
-                <p>No child records have been added to the system yet.</p>
-            </div>
-        @endif
+        <a href="{{ route('children.create') }}" class="add-child-btn">
+            <span aria-hidden="true">+</span>
+            Add New Child
+        </a>
     </div>
+
+    <section class="children-card">
+        <div class="table-heading">
+            <div>
+                <h2>Registered Children</h2>
+                <p>Child records currently available in the system.</p>
+            </div>
+            <span class="children-count">{{ $children->count() }} total</span>
+        </div>
+
+        <div class="table-wrapper">
+            @if($children->count() > 0)
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Child Code</th>
+                            <th>Full Name</th>
+                            <th>Date of Birth</th>
+                            <th>Gender</th>
+                            <th>School</th>
+                            <th>Grade</th>
+                            <th>District / GN</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($children as $child)
+                            <tr>
+                                <td>
+                                    @if($child->profile_photo)
+                                        <img
+                                            class="child-avatar"
+                                            src="{{ asset('storage/' . $child->profile_photo) }}"
+                                            alt="{{ $child->first_name }}"
+                                            loading="lazy"
+                                        >
+                                    @else
+                                        <div class="child-avatar-placeholder" aria-label="No profile photo">
+                                            {{ strtoupper(substr($child->first_name ?? '?', 0, 1)) }}
+                                        </div>
+                                    @endif
+                                </td>
+                                <td>
+                                    <span class="child-code">{{ $child->child_code }}</span>
+                                </td>
+                                <td>
+                                    <span class="child-name">
+                                        {{ trim(($child->first_name ?? '') . ' ' . ($child->middle_name ?? '') . ' ' . ($child->last_name ?? '')) }}
+                                    </span>
+                                </td>
+                                <td>{{ $child->date_of_birth?->format('d M Y') ?? '-' }}</td>
+                                <td>{{ ucfirst($child->gender ?? '-') }}</td>
+                                <td>{{ $child->school_name ?: '-' }}</td>
+                                <td>{{ $child->grade ?: '-' }}</td>
+                                <td>
+                                    {{ $child->district ?: '-' }}
+                                    @if($child->gn_division)
+                                        <span class="secondary-text">{{ $child->gn_division }}</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <span class="status-badge {{ $child->status === 'active' ? 'status-active' : 'status-inactive' }}">
+                                        {{ ucfirst($child->status ?? 'inactive') }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <a href="{{ route('children.show', $child) }}" class="action-btn view-btn">View</a>
+                                        <a href="{{ route('children.edit', $child) }}" class="action-btn edit-btn">Edit</a>
+                                        <a href="{{ route('children.qr.show', $child) }}" class="action-btn id-btn">ID Card</a>
+                                        <form method="POST" action="{{ route('children.destroy', $child) }}" onsubmit="return confirm('Delete this child record?');" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="action-btn del-btn">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <div class="empty-state">
+                    <div class="empty-icon" aria-hidden="true">♧</div>
+                    <h3>No Children Registered</h3>
+                    <p>No child records have been added to the system yet.</p>
+                </div>
+            @endif
+        </div>
+    </section>
 </div>
 @endsection

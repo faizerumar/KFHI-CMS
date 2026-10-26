@@ -1,519 +1,467 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.admin')
 
-    <title>Child Details - KFHI-CMS</title>
+@section('title', 'Child Details')
+@section('page_title', 'Child Details')
+@section('page_description', 'View complete information about the registered child.')
 
-    <style>
-        * {
-            box-sizing: border-box;
+@section('styles')
+<style>
+    .child-details-page {
+        --forest: #063c30;
+        --forest-2: #075b46;
+        --green: #07835e;
+        --mint: #36c99a;
+        --ink: #142336;
+        --muted: #718096;
+        --line: #e3e9ee;
+        --canvas: #f7f9fc;
+        color: var(--ink);
+    }
+
+    .child-details-page .details-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .child-details-page .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .child-details-page .btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .child-details-page .back-btn {
+        background: #fff;
+        color: #526273;
+        border-color: var(--line);
+    }
+
+    .child-details-page .back-btn:hover {
+        background: #f5f8fa;
+    }
+
+    .child-details-page .edit-btn,
+    .child-details-page .generate-btn {
+        background: var(--green);
+        color: #fff;
+    }
+
+    .child-details-page .edit-btn:hover,
+    .child-details-page .generate-btn:hover {
+        background: var(--forest);
+    }
+
+    .child-details-page .qr-btn {
+        background: #e9fbf3;
+        color: var(--forest-2);
+        border-color: #c9efdf;
+    }
+
+    .child-details-page .qr-btn:hover {
+        background: #d8f5e8;
+    }
+
+    .child-details-page .details-card {
+        margin-bottom: 20px;
+        padding: 26px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(20, 35, 54, .045);
+    }
+
+    .child-details-page .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding-bottom: 23px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .child-details-page .profile-avatar,
+    .child-details-page .profile-placeholder {
+        width: 82px;
+        height: 82px;
+        flex: 0 0 82px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #d8f4e8;
+        border-radius: 50%;
+        background: #e9fbf3;
+        color: var(--forest-2);
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .child-details-page .profile-avatar {
+        object-fit: cover;
+    }
+
+    .child-details-page .profile-name {
+        min-width: 0;
+    }
+
+    .child-details-page .profile-name h2 {
+        margin: 0 0 7px;
+        color: var(--forest);
+        font-size: 22px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .child-details-page .child-code {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .child-details-page .status {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 9px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .child-details-page .status-active {
+        background: #e4f8ef;
+        color: #08734e;
+    }
+
+    .child-details-page .status-inactive {
+        background: #fff0ef;
+        color: #b42318;
+    }
+
+    .child-details-page .section-title {
+        margin: 0 0 15px;
+        color: var(--forest);
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .child-details-page .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
+    }
+
+    .child-details-page .info-item {
+        min-width: 0;
+        padding: 13px 0;
+        border-bottom: 1px solid #edf1f4;
+    }
+
+    .child-details-page .info-item.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .child-details-page .label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    .child-details-page .value {
+        color: #2b3b4b;
+        font-size: 13px;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .child-details-page .notes {
+        padding: 14px;
+        border: 1px solid #e2f1e9;
+        border-radius: 10px;
+        background: #f7fcf9;
+        color: #526273;
+        font-size: 13px;
+        line-height: 1.65;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .child-details-page .subcard-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .child-details-page .subcard-heading h2 {
+        margin: 0;
+        color: var(--forest);
+        font-size: 17px;
+    }
+
+    .child-details-page .subcard-heading p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .child-details-page .guardian-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: 14px;
+    }
+
+    .child-details-page .guardian-card {
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fbfdfc;
+    }
+
+    .child-details-page .guardian-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .child-details-page .guardian-name {
+        margin: 0;
+        color: var(--ink);
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .child-details-page .guardian-relationship {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .child-details-page .primary-badge {
+        flex-shrink: 0;
+        padding: 5px 8px;
+        border-radius: 999px;
+        background: #e4f8ef;
+        color: #08734e;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .child-details-page .guardian-contact {
+        display: grid;
+        gap: 9px;
+        margin-top: 15px;
+        color: #526273;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .child-details-page .guardian-contact strong {
+        color: #34495a;
+    }
+
+    .child-details-page .guardian-link {
+        display: inline-flex;
+        margin-top: 15px;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .child-details-page .guardian-link:hover {
+        color: var(--forest);
+        text-decoration: underline;
+    }
+
+    .child-details-page .empty-state {
+        padding: 25px 18px;
+        border: 1px dashed #cfe3d8;
+        border-radius: 12px;
+        background: #f8fcfa;
+        color: var(--muted);
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+        .child-details-page .details-toolbar {
+            justify-content: stretch;
         }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f8f4;
-            color: #26352c;
+        .child-details-page .details-toolbar > a,
+        .child-details-page .details-toolbar > form {
+            flex: 1 1 calc(50% - 10px);
         }
 
-        .page {
-            max-width: 1100px;
-            margin: auto;
-            padding: 30px;
+        .child-details-page .details-toolbar .btn {
+            width: 100%;
         }
 
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
+        .child-details-page .details-card {
+            padding: 18px;
         }
 
-        .topbar h1 {
-            margin: 0;
-            color: #245c3a;
-            font-size: 28px;
+        .child-details-page .profile-header {
+            align-items: flex-start;
+            gap: 13px;
         }
 
-        .topbar p {
-            margin: 6px 0 0;
-            color: #718078;
-            font-size: 14px;
-        }
-
-        .actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            padding: 11px 16px;
-            border-radius: 9px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-        }
-
-        .back-btn {
-            background: #e8efeb;
-            color: #526158;
-        }
-
-        .edit-btn {
-            background: #2e7d4f;
-            color: white;
-        }
-
-        .profile-card {
-            background: white;
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 5px 20px rgba(39, 83, 57, 0.08);
-            margin-bottom: 20px;
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #e5eee8;
-            margin-bottom: 25px;
-        }
-
-        .profile-icon {
-            width: 75px;
-            height: 75px;
-            border-radius: 50%;
-            background: #e4f2e8;
-            color: #2e7d4f;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            font-weight: bold;
-        }
-
-        .profile-name h2 {
-            margin: 0 0 7px;
-            color: #285d3d;
+        .child-details-page .profile-avatar,
+        .child-details-page .profile-placeholder {
+            width: 66px;
+            height: 66px;
+            flex-basis: 66px;
             font-size: 23px;
         }
 
-        .child-code {
-            color: #6d7d73;
-            font-size: 13px;
+        .child-details-page .profile-name h2 {
+            font-size: 18px;
         }
 
-        .status {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
+        .child-details-page .info-grid {
+            grid-template-columns: 1fr;
         }
 
-        .status-active {
-            background: #e7f6eb;
-            color: #267044;
+        .child-details-page .info-item.full-width {
+            grid-column: auto;
         }
+    }
+</style>
+@endsection
 
-        .status-inactive {
-            background: #fbeaea;
-            color: #b33a3a;
-        }
+@section('content')
+<div class="child-details-page">
+    <div class="details-toolbar">
+        <a href="{{ route('children.index') }}" class="btn back-btn">← Back to Children</a>
+        <a href="{{ route('children.edit', $child) }}" class="btn edit-btn">Edit Child</a>
 
-        .section-title {
-            color: #2e7049;
-            font-size: 17px;
-            margin: 0 0 18px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px 30px;
-        }
-
-        .info-item {
-            padding: 13px 0;
-            border-bottom: 1px solid #edf2ee;
-        }
-
-        .label {
-            display: block;
-            font-size: 12px;
-            color: #7a8981;
-            margin-bottom: 5px;
-        }
-
-        .value {
-            font-size: 14px;
-            color: #304138;
-            font-weight: 600;
-        }
-
-        .full-width {
-            grid-column: 1 / -1;
-        }
-
-        .notes {
-            background: #f7faf8;
-            border-radius: 10px;
-            padding: 15px;
-            line-height: 1.6;
-            font-size: 14px;
-            color: #526158;
-        }
-
-        @media (max-width: 700px) {
-            .page {
-                padding: 18px;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .actions {
-                width: 100%;
-            }
-
-            .btn {
-                flex: 1;
-                text-align: center;
-            }
-
-            .profile-header {
-                align-items: flex-start;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .full-width {
-                grid-column: auto;
-            }
-        }
-        .profile-icon {
-    width: 75px;
-    height: 75px;
-    border-radius: 50%;
-    background: #e4f2e8;
-    color: #2e7d4f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    font-weight: bold;
-}
-    </style>
-</head>
-
-<body>
-
-<div class="page">
-
-    <div class="topbar">
-
-        <div>
-            <h1>Child Details</h1>
-            <p>View complete information about the registered child.</p>
-        </div>
-
-        <div class="actions">
-
-            <a
-                href="{{ route('children.index') }}"
-                class="btn back-btn"
-            >
-                ← Back
+        @if($child->qrCode && $child->qrCode->status === 'active')
+            <a href="{{ route('children.qr.show', $child) }}" class="btn qr-btn">
+                ▣ View QR Code
             </a>
-
-            <a
-                href="{{ route('children.edit', $child) }}"
-                class="btn edit-btn"
-            >
-                Edit Child
-            </a>
-            @if($child->qrCode && $child->qrCode->status === 'active')
-
-<a
-    href="{{ route('children.qr.show', $child) }}"
-    style="
-        display:inline-flex;
-        align-items:center;
-        gap:8px;
-        padding:10px 16px;
-        background:#e8f5ec;
-        color:#2e7d4f;
-        border:1px solid #cde4d4;
-        border-radius:9px;
-        text-decoration:none;
-        font-weight:600;
-        font-size:13px;
-    "
->
-    ▣ View QR Code
-</a>
-
-@else
-
-<form
-    method="POST"
-    action="{{ route('children.qr.generate', $child) }}"
-    style="display:inline;"
->
-    @csrf
-
-    <button
-        type="submit"
-        style="
-            display:inline-flex;
-            align-items:center;
-            gap:8px;
-            padding:10px 16px;
-            background:#2e7d4f;
-            color:#ffffff;
-            border:none;
-            border-radius:9px;
-            font-weight:600;
-            font-size:13px;
-            cursor:pointer;
-        "
-    >
-        ▣ Generate QR Code
-    </button>
-</form>
-
-@endif
-        </div>
-
+        @else
+            <form method="POST" action="{{ route('children.qr.generate', $child) }}">
+                @csrf
+                <button type="submit" class="btn generate-btn">▣ Generate QR Code</button>
+            </form>
+        @endif
     </div>
 
-
-    <div class="profile-card">
-
+    <section class="details-card">
         <div class="profile-header">
-
-        <div class="profile-icon">
-    @if($child->profile_photo)
-        <img
-            src="{{ asset('storage/' . $child->profile_photo) }}"
-            alt="{{ $child->first_name }} profile photo"
-            style="
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                border-radius: 50%;
-            "
-        >
-    @else
-        {{ strtoupper(substr($child->first_name, 0, 1)) }}
-    @endif
-</div>
+            @if($child->profile_photo)
+                <img
+                    class="profile-avatar"
+                    src="{{ asset('storage/' . $child->profile_photo) }}"
+                    alt="{{ $child->first_name }} profile photo"
+                >
+            @else
+                <div class="profile-placeholder" aria-label="No profile photo">
+                    {{ strtoupper(substr($child->first_name ?? '?', 0, 1)) }}
+                </div>
+            @endif
 
             <div class="profile-name">
-
-                <h2>
-                    {{ $child->first_name }}
-                    {{ $child->middle_name }}
-                    {{ $child->last_name }}
-                </h2>
-
-                <div class="child-code">
-                    Child Code: {{ $child->child_code }}
-                </div>
-
-                @if($child->status === 'active')
-
-                    <span class="status status-active">
-                        Active
-                    </span>
-
-                @else
-
-                    <span class="status status-inactive">
-                        {{ ucfirst($child->status) }}
-                    </span>
-
-                @endif
-
+                <h2>{{ trim(($child->first_name ?? '') . ' ' . ($child->middle_name ?? '') . ' ' . ($child->last_name ?? '')) }}</h2>
+                <div class="child-code">Child Code: {{ $child->child_code }}</div>
+                <span class="status {{ $child->status === 'active' ? 'status-active' : 'status-inactive' }}">
+                    {{ ucfirst($child->status ?? 'inactive') }}
+                </span>
             </div>
-
         </div>
 
-
-        <h3 class="section-title">
-            Personal Information
-        </h3>
+        <h3 class="section-title">Personal Information</h3>
 
         <div class="info-grid">
-
             <div class="info-item">
-
-                <span class="label">
-                    First Name
-                </span>
-
-                <span class="value">
-                    {{ $child->first_name }}
-                </span>
-
+                <span class="label">First Name</span>
+                <span class="value">{{ $child->first_name ?: '-' }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    Middle Name
-                </span>
-
-                <span class="value">
-                    {{ $child->middle_name ?: '-' }}
-                </span>
-
+                <span class="label">Middle Name</span>
+                <span class="value">{{ $child->middle_name ?: '-' }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    Last Name
-                </span>
-
-                <span class="value">
-                    {{ $child->last_name }}
-                </span>
-
+                <span class="label">Last Name</span>
+                <span class="value">{{ $child->last_name ?: '-' }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    Date of Birth
-                </span>
-
-                <span class="value">
-                    {{ $child->date_of_birth?->format('d M Y') ?? '-' }}
-                </span>
-
+                <span class="label">Date of Birth</span>
+                <span class="value">{{ $child->date_of_birth?->format('d M Y') ?? '-' }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    Gender
-                </span>
-
-                <span class="value">
-                    {{ ucfirst($child->gender ?? '-') }}
-                </span>
-
+                <span class="label">Gender</span>
+                <span class="value">{{ ucfirst($child->gender ?? '-') }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    Grade
-                </span>
-
-                <span class="value">
-                    {{ $child->grade ?: '-' }}
-                </span>
-
+                <span class="label">Grade</span>
+                <span class="value">{{ $child->grade ?: '-' }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    School
-                </span>
-
-                <span class="value">
-                    {{ $child->school_name ?: '-' }}
-                </span>
-
+                <span class="label">School</span>
+                <span class="value">{{ $child->school_name ?: '-' }}</span>
             </div>
 
-
             <div class="info-item">
-
-                <span class="label">
-                    District
-                </span>
-
-                <span class="value">
-                    {{ $child->district ?: '-' }}
-                </span>
-
+                <span class="label">District</span>
+                <span class="value">{{ $child->district ?: '-' }}</span>
             </div>
+
             <div class="info-item">
-
-<span class="label">
-    GN Division
-</span>
-
-<span class="value">
-    {{ $child->gn_division ?: '-' }}
-</span>
-
-</div>
+                <span class="label">GN Division</span>
+                <span class="value">{{ $child->gn_division ?: '-' }}</span>
+            </div>
 
             <div class="info-item full-width">
-
-                <span class="label">
-                    Address
-                </span>
-
-                <span class="value">
-                    {{ $child->address ?: '-' }}
-                </span>
-
+                <span class="label">Address</span>
+                <span class="value">{{ $child->address ?: '-' }}</span>
             </div>
-
 
             <div class="info-item full-width">
-
-                <span class="label">
-                    Notes
-                </span>
-
-                <div class="notes">
-                    {{ $child->notes ?: 'No additional notes available.' }}
-                </div>
-
+                <span class="label">Notes</span>
+                <div class="notes">{{ $child->notes ?: 'No additional notes available.' }}</div>
             </div>
-
         </div>
-
-    </div>
+    </section>
 
     @php
         $visibleCustomFieldValues = $child->customFieldValues
             ->filter(fn ($customFieldValue) => $customFieldValue->customField?->is_active);
     @endphp
+
     @if($visibleCustomFieldValues->isNotEmpty())
-        <div style="
-            margin-top:24px;
-            background:#ffffff;
-            border:1px solid #dce8df;
-            border-radius:16px;
-            padding:24px;
-            box-shadow:0 8px 24px rgba(35,80,50,0.06);
-        ">
+        <section class="details-card">
             <h3 class="section-title">Extra Child Information</h3>
             <div class="info-grid">
                 @foreach($visibleCustomFieldValues as $customFieldValue)
@@ -523,182 +471,51 @@
                     </div>
                 @endforeach
             </div>
-        </div>
+        </section>
     @endif
 
-    {{-- Guardians --}}
-<div style="
-    margin-top:24px;
-    background:#ffffff;
-    border:1px solid #dce8df;
-    border-radius:16px;
-    padding:24px;
-    box-shadow:0 8px 24px rgba(35,80,50,0.06);
-">
+    <section class="details-card">
+        <div class="subcard-heading">
+            <div>
+                <h2>Guardians</h2>
+                <p>Guardians registered for this child.</p>
+            </div>
 
-    <div style="
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        gap:15px;
-        margin-bottom:18px;
-        flex-wrap:wrap;
-    ">
-        <div>
-            <h2 style="
-                margin:0;
-                color:#294536;
-                font-size:20px;
-            ">
-                Guardians
-            </h2>
-
-            <p style="
-                margin:5px 0 0;
-                color:#718078;
-                font-size:13px;
-            ">
-                Guardians registered for this child
-            </p>
+            <a href="{{ route('guardians.create') }}" class="btn edit-btn">+ Add Guardian</a>
         </div>
 
-        <a
-            href="{{ route('guardians.create') }}"
-            style="
-                padding:10px 16px;
-                background:#2e7d4f;
-                color:#ffffff;
-                text-decoration:none;
-                border-radius:9px;
-                font-size:13px;
-                font-weight:600;
-            "
-        >
-            + Add Guardian
-        </a>
-    </div>
+        @if($child->guardians->count() > 0)
+            <div class="guardian-grid">
+                @foreach($child->guardians as $guardian)
+                    <article class="guardian-card">
+                        <div class="guardian-top">
+                            <div>
+                                <h3 class="guardian-name">{{ $guardian->full_name }}</h3>
+                                <p class="guardian-relationship">{{ $guardian->relationship ?: 'Relationship not specified' }}</p>
+                            </div>
 
-    @if($child->guardians->count() > 0)
-
-        <div style="
-            display:grid;
-            grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
-            gap:16px;
-        ">
-
-            @foreach($child->guardians as $guardian)
-
-                <div style="
-                    padding:18px;
-                    background:#f7fbf8;
-                    border:1px solid #dce8df;
-                    border-radius:12px;
-                ">
-
-                    <div style="
-                        display:flex;
-                        justify-content:space-between;
-                        align-items:flex-start;
-                        gap:10px;
-                    ">
-
-                        <div>
-                            <h3 style="
-                                margin:0;
-                                color:#294536;
-                                font-size:17px;
-                            ">
-                                {{ $guardian->full_name }}
-                            </h3>
-
-                            <p style="
-                                margin:5px 0 0;
-                                color:#718078;
-                                font-size:13px;
-                            ">
-                                {{ $guardian->relationship }}
-                            </p>
+                            @if($guardian->is_primary)
+                                <span class="primary-badge">Primary</span>
+                            @endif
                         </div>
 
-                        @if($guardian->is_primary)
-                            <span style="
-                                padding:5px 9px;
-                                background:#e3f3e8;
-                                color:#2e7d4f;
-                                border-radius:20px;
-                                font-size:11px;
-                                font-weight:700;
-                            ">
-                                Primary
-                            </span>
-                        @endif
-
-                    </div>
-
-                    <div style="
-                        margin-top:15px;
-                        display:grid;
-                        gap:8px;
-                        font-size:13px;
-                        color:#5f6f66;
-                    ">
-
-                        <div>
-                            <strong>Phone:</strong>
-                            {{ $guardian->phone ?: 'Not provided' }}
+                        <div class="guardian-contact">
+                            <div><strong>Phone:</strong> {{ $guardian->phone ?: 'Not provided' }}</div>
+                            <div><strong>Alternate:</strong> {{ $guardian->alternate_phone ?: 'Not provided' }}</div>
+                            <div><strong>Occupation:</strong> {{ $guardian->occupation ?: 'Not provided' }}</div>
                         </div>
 
-                        <div>
-                            <strong>Alternate:</strong>
-                            {{ $guardian->alternate_phone ?: 'Not provided' }}
-                        </div>
-
-                        <div>
-                            <strong>Occupation:</strong>
-                            {{ $guardian->occupation ?: 'Not provided' }}
-                        </div>
-
-                    </div>
-
-                    <div style="
-                        margin-top:15px;
-                    ">
-                        <a
-                            href="{{ route('guardians.show', $guardian) }}"
-                            style="
-                                color:#2e7d4f;
-                                text-decoration:none;
-                                font-size:13px;
-                                font-weight:600;
-                            "
-                        >
+                        <a href="{{ route('guardians.show', $guardian) }}" class="guardian-link">
                             View Guardian →
                         </a>
-                    </div>
-
-                </div>
-
-            @endforeach
-
-        </div>
-
-    @else
-
-        <div style="
-            padding:25px;
-            text-align:center;
-            background:#f7fbf8;
-            border:1px dashed #cbded1;
-            border-radius:12px;
-            color:#718078;
-        ">
-            No guardians have been registered for this child yet.
-        </div>
-
-    @endif
-
+                    </article>
+                @endforeach
+            </div>
+        @else
+            <div class="empty-state">
+                No guardians have been registered for this child yet.
+            </div>
+        @endif
+    </section>
 </div>
-</div>
-
-</body>
-</html>
+@endsection

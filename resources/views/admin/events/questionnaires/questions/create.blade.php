@@ -293,6 +293,7 @@
     background: #2f7446;
 }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 
 <body>

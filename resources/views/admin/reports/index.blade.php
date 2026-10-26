@@ -393,6 +393,7 @@
             .main { width: 100%; margin-left: 0; padding: 16px; }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body>
 

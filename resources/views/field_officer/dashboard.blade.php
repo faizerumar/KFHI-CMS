@@ -81,6 +81,7 @@
         @media(max-width:760px) { .main-content { padding:0 16px 28px; }.header { min-height:58px; margin-bottom:14px; }.welcome { padding:21px; }.sections { gap:12px; }.panel { padding:16px; } }
         @media(max-width:420px) { .header { align-items:flex-start; flex-direction:column; padding:12px 0; }.stats { grid-template-columns:1fr 1fr; }.summary-grid { grid-template-columns:1fr 1fr; } }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body>
 <div class="officer-app-shell">

@@ -58,6 +58,7 @@
         @media(max-width:520px) { .topbar { padding:14px 4%; } .stats, .form-grid, .filters, .update-grid { grid-template-columns:1fr; } .field.wide { grid-column:auto; } .card-head { display:block; } .badges { justify-content:flex-start; margin-top:10px; } }
     </style>
     <link rel="stylesheet" href="{{ asset('css/child-officer-sidebar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body>
 <div class="officer-app-shell">

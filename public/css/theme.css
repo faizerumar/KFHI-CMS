@@ -1,0 +1,91 @@
+:root {
+    --forest: #063c30;
+    --forest-hover: #0a684f;
+    --green: #087957;
+    --green-hover: #066246;
+    --mint: #36c99a;
+    --ink: #142336;
+    --muted: #718096;
+    --line: #e3e9ee;
+    --canvas: #f7f9fc;
+}
+
+body {
+    background-color: var(--canvas) !important;
+    color: var(--ink) !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.sidebar,
+.officer-sidebar {
+    background: var(--forest) !important;
+    color: #d8eee6 !important;
+    border-color: rgba(255,255,255,.12) !important;
+}
+
+.sidebar .nav a,
+.sidebar .nav-link,
+.sidebar .side-nav a,
+.officer-nav-link {
+    color: #b9d8ce;
+}
+
+.sidebar .nav .active,
+.sidebar .nav a:hover,
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover,
+.sidebar .side-nav a.active,
+.sidebar .side-nav a:hover,
+.officer-nav-link.active,
+.officer-nav-link:hover {
+    background-color: var(--forest-hover) !important;
+    color: #fff !important;
+}
+
+.btn-primary,
+.btn-success,
+.add-btn,
+.save-btn,
+.ec-save-btn,
+.login-button,
+.login-btn,
+.primary-btn,
+.primary-button,
+.button:not(.secondary),
+.visit-form button,
+    button[type="submit"]:not(.logout-button):not(.officer-logout):not(.secondary):not(.btn-secondary):not(.btn-light):not(.btn-danger):not(.danger):not(.delete):not(.delete-btn):not(.revoke) {
+    background-color: var(--green) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.add-btn:hover,
+.save-btn:hover,
+.ec-save-btn:hover,
+.login-button:hover,
+.login-btn:hover,
+.primary-btn:hover,
+.primary-button:hover,
+.button:not(.secondary):hover,
+.visit-form button:hover {
+    background-color: var(--green-hover) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.field:focus {
+    border-color: #168568 !important;
+    outline-color: rgba(8,121,87,.2) !important;
+    accent-color: var(--green);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--green);
+}
+
+th {
+    background-color: var(--canvas);
+}

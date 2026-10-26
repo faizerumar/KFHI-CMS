@@ -13,8 +13,8 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f3f8f4;
-            color: #294536;
+            background: var(--canvas);
+            color: var(--ink);
         }
 
         .container {
@@ -29,20 +29,21 @@
 
         .header h1 {
             margin: 0;
-            color: #245c3a;
+            color: var(--ink);
             font-size: 28px;
         }
 
         .header p {
             margin-top: 7px;
-            color: #718078;
+            color: var(--muted);
         }
 
         .form-card {
             background: #ffffff;
+            border: 1px solid var(--line);
             padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(35, 80, 50, 0.07);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(20, 35, 54, 0.04);
         }
 
         .form-grid {
@@ -63,7 +64,7 @@
         label {
             margin-bottom: 8px;
             font-weight: 600;
-            color: #31533f;
+            color: var(--ink);
         }
 
         input,
@@ -71,7 +72,7 @@
         textarea {
             width: 100%;
             padding: 12px 14px;
-            border: 1px solid #dce8df;
+            border: 1px solid var(--line);
             border-radius: 10px;
             outline: none;
             font-size: 14px;
@@ -82,8 +83,8 @@
         input:focus,
         select:focus,
         textarea:focus {
-            border-color: #5b9d72;
-            box-shadow: 0 0 0 3px rgba(91, 157, 114, 0.10);
+            border-color: #168568;
+            box-shadow: 0 0 0 3px rgba(8, 121, 87, 0.12);
         }
 
         textarea {
@@ -122,7 +123,7 @@
             gap: 12px;
             margin-top: 25px;
             padding-top: 20px;
-            border-top: 1px solid #edf1ee;
+            border-top: 1px solid var(--line);
         }
 
         .btn {
@@ -136,13 +137,17 @@
         }
 
         .btn-primary {
-            background: #2e7d4f;
+            background: var(--green);
             color: #ffffff;
         }
 
+        .btn-primary:hover {
+            background: var(--green-hover);
+        }
+
         .btn-secondary {
-            background: #eef5f0;
-            color: #31533f;
+            background: #eaf1ed;
+            color: #315a49;
         }
 
         @media (max-width: 700px) {
@@ -172,6 +177,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 
 <body>
@@ -226,9 +232,9 @@
             right:0;
             top:78px;
             background:#ffffff;
-            border:1px solid #dce8df;
+            border:1px solid var(--line);
             border-radius:10px;
-            box-shadow:0 8px 20px rgba(35,80,50,0.12);
+            box-shadow:0 8px 20px rgba(20,35,54,0.12);
             max-height:250px;
             overflow-y:auto;
             z-index:1000;
@@ -242,10 +248,10 @@
             display:none;
             margin-top:10px;
             padding:12px 14px;
-            background:#e8f5ec;
-            border:1px solid #cde4d4;
+            background:#e9fbf3;
+            border:1px solid #c9eddd;
             border-radius:10px;
-            color:#2e7d4f;
+            color:#087a56;
             font-weight:600;
         "
     ></div>
@@ -295,7 +301,7 @@
             childSuggestions.innerHTML = `
                 <div style="
                     padding:14px;
-                    color:#718078;
+                    color:var(--muted);
                     text-align:center;
                 ">
                     No child found
@@ -313,7 +319,7 @@ const item = document.createElement('div');
 item.style.cssText = `
     padding:12px 14px;
     cursor:pointer;
-    border-bottom:1px solid #edf1ee;
+    border-bottom:1px solid var(--line);
     transition:background 0.2s;
     display:flex;
     align-items:center;
@@ -341,7 +347,7 @@ if (child.profile_photo) {
                 height:42px;
                 object-fit:cover;
                 border-radius:50%;
-                border:2px solid #dcece1;
+                border:2px solid var(--line);
             "
         >
     `;
@@ -353,8 +359,8 @@ if (child.profile_photo) {
             width:42px;
             height:42px;
             border-radius:50%;
-            background:#e4f2e8;
-            color:#2e7d4f;
+            background:#e9fbf3;
+            color:#087a56;
             display:flex;
             align-items:center;
             justify-content:center;
@@ -372,7 +378,7 @@ item.innerHTML = `
     <div>
         <div style="
             font-weight:600;
-            color:#294536;
+            color:var(--ink);
         ">
             ${child.child_code}
         </div>
@@ -380,7 +386,7 @@ item.innerHTML = `
         <div style="
             margin-top:3px;
             font-size:13px;
-            color:#718078;
+            color:var(--muted);
         ">
             ${fullName}
         </div>
@@ -388,7 +394,7 @@ item.innerHTML = `
 `;
 
 item.addEventListener('mouseenter', function () {
-    this.style.background = '#f1f8f3';
+    this.style.background = '#f7f9fc';
 });
 
 item.addEventListener('mouseleave', function () {

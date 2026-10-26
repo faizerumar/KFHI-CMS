@@ -89,16 +89,16 @@
         }
 
         .hero-logo {
-            width: 130px;
-            height: 130px;
+            width: 300px;
+            height: 300px;
             object-fit: contain;
-            margin-bottom: 25px;
+            margin-bottom: 1px;
         }
 
         .hero h1 {
             font-size: 48px;
             color: #216b38;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             line-height: 1.15;
         }
 
@@ -247,11 +247,533 @@
             }
 
             .hero-logo {
-                width: 100px;
-                height: 100px;
+                width: 500px;
+                height: 500px;
+            }
+        }
+
+        :root {
+            --forest: #063c30;
+            --forest-2: #075b46;
+            --green: #07835e;
+            --mint: #36c99a;
+            --ink: #142336;
+            --muted: #718096;
+            --line: #e3e9ee;
+            --canvas: #f7f9fc;
+        }
+
+        body {
+            background: var(--canvas);
+            color: var(--ink);
+        }
+
+        .navbar {
+            padding: 14px max(7%, calc((100% - 1200px) / 2));
+            background: rgba(255, 255, 255, .94);
+            box-shadow: 0 1px 0 var(--line);
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+        }
+
+        .brand-text h2 {
+            color: var(--forest);
+            font-size: 15px;
+            letter-spacing: .04em;
+        }
+
+        .brand-text span {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: .04em;
+        }
+
+        .login-btn,
+        .primary-btn {
+            background: var(--green);
+            box-shadow: 0 8px 18px rgba(7, 131, 94, .18);
+        }
+
+        .login-btn:hover,
+        .primary-btn:hover {
+            background: var(--forest-2);
+        }
+
+        .hero {
+            min-height: 0;
+            padding: 38px 7% 52px;
+        }
+
+        .hero-content {
+            position: relative;
+            display: grid;
+            width: min(1200px, 100%);
+            max-width: 1200px;
+            min-height: 410px;
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+            align-items: center;
+            gap: 30px;
+            overflow: hidden;
+            padding: 54px clamp(30px, 6vw, 78px);
+            border-radius: 28px;
+            background: linear-gradient(112deg, #063c30 0%, #075b46 60%, #0a8061 100%);
+            text-align: left;
+            box-shadow: 0 20px 45px rgba(6, 60, 48, .16);
+        }
+
+        .hero-content::before,
+        .hero-content::after {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero-content::before {
+            top: -210px;
+            right: -105px;
+            width: 470px;
+            height: 470px;
+        }
+
+        .hero-content::after {
+            right: 20px;
+            bottom: -310px;
+            width: 500px;
+            height: 500px;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 19px;
+            padding: 8px 12px;
+            border: 1px solid rgba(161, 234, 208, .28);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .08);
+            color: #a1ead0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .hero-eyebrow svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .hero h1 {
+            max-width: 620px;
+            margin-bottom: 17px;
+            color: #fff;
+            font-size: clamp(34px, 4.5vw, 54px);
+            letter-spacing: -.045em;
+            line-height: 1.08;
+        }
+
+        .hero h1 span {
+            display: block;
+            margin-top: 7px;
+            color: #8be0bd;
+        }
+
+        .hero p {
+            max-width: 510px;
+            margin: 0 0 27px;
+            color: #d2ece3;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .hero-buttons {
+            justify-content: flex-start;
+            gap: 12px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 20px;
+            border-radius: 11px;
+            font-size: 13px;
+        }
+
+        .primary-btn {
+            background: #36c99a;
+            color: #063c30;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+        }
+
+        .primary-btn:hover {
+            background: #69dfb5;
+        }
+
+        .primary-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .secondary-btn {
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            box-shadow: none;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .hero-art {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            min-height: 290px;
+            place-items: center;
+        }
+
+        .hero-logo {
+            position: relative;
+            z-index: 1;
+            width: min(250px, 70%);
+            height: 250px;
+            margin: 0;
+            padding: 22px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .94);
+            filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .18));
+            animation: logo-float 5s ease-in-out infinite;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 290px;
+            height: 290px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 50%;
+            animation: orbit-pulse 5s ease-in-out infinite;
+        }
+
+        .orbit::before,
+        .orbit::after {
+            position: absolute;
+            border-radius: 50%;
+            background: #00ffae;
+            content: "";
+        }
+
+        .orbit::before {
+            top: 33px;
+            right: 35px;
+            width: 12px;
+            height: 12px;
+        }
+
+        .orbit::after {
+            bottom: 37px;
+            left: 28px;
+            width: 8px;
+            height: 8px;
+            background: #38f687;
+        }
+
+        .float-icon {
+            position: absolute;
+            z-index: 2;
+            display: grid;
+            width: 54px;
+            height: 54px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, .12);
+            color: #b6f2dc;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .14);
+            backdrop-filter: blur(8px);
+            animation: icon-float 4s ease-in-out infinite;
+        }
+
+        .float-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .float-icon--top {
+            top: 28px;
+            right: 8%;
+        }
+
+        .float-icon--bottom {
+            bottom: 31px;
+            left: 8%;
+            animation-delay: -1.6s;
+        }
+
+        .features {
+            padding: 10px 7% 58px;
+        }
+
+        .features-heading {
+            margin: 0 auto 23px;
+            text-align: center;
+        }
+
+        .features-heading span {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .features-heading h2 {
+            margin-top: 7px;
+            color: var(--ink);
+            font-size: clamp(22px, 3vw, 28px);
+            letter-spacing: -.03em;
+        }
+
+        .feature-grid {
+            max-width: 1200px;
+            gap: 16px;
+        }
+
+        .feature-card {
+            padding: 27px 25px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(20, 35, 54, .04);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #b8dfcf;
+            box-shadow: 0 14px 28px rgba(20, 35, 54, .08);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 19px;
+            border-radius: 13px;
+            background: #e9fbf3;
+            color: #087a56;
+        }
+
+        .feature-icon svg {
+            width: 23px;
+            height: 23px;
+            stroke: currentColor;
+        }
+
+        .feature-card h3 {
+            color: #243448;
+            font-size: 15px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 20px;
+            border-top: 1px solid var(--line);
+            background: #fff;
+            color: #8190a2;
+            font-size: 11px;
+        }
+
+        .login-btn:focus-visible,
+        .primary-btn:focus-visible,
+        .secondary-btn:focus-visible {
+            outline: 3px solid #36c99a;
+            outline-offset: 3px;
+        }
+
+        @keyframes logo-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes icon-float {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-9px) rotate(4deg); }
+        }
+
+        @keyframes orbit-pulse {
+            0%, 100% { transform: scale(1); opacity: .7; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                padding-top: 28px;
+                padding-bottom: 38px;
+            }
+
+            .hero-content {
+                min-height: 0;
+                grid-template-columns: 1fr;
+                gap: 4px;
+                padding: 42px clamp(24px, 7vw, 55px) 25px;
+            }
+
+            .hero-copy {
+                text-align: center;
+            }
+
+            .hero h1,
+            .hero p {
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-art {
+                min-height: 230px;
+            }
+
+            .hero-logo {
+                width: 190px;
+                height: 190px;
+            }
+
+            .orbit {
+                width: 230px;
+                height: 230px;
+            }
+
+            .float-icon--top {
+                top: 14px;
+                right: 20%;
+            }
+
+            .float-icon--bottom {
+                bottom: 16px;
+                left: 19%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .brand img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .brand-text h2 {
+                font-size: 13px;
+            }
+
+            .brand-text span {
+                display: block;
+                font-size: 9px;
+            }
+
+            .login-btn {
+                padding: 10px 16px;
+            }
+
+            .hero {
+                padding: 20px 4% 30px;
+            }
+
+            .hero-content {
+                padding: 34px 20px 20px;
+                border-radius: 21px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                gap: 9px;
+            }
+
+            .primary-btn,
+            .secondary-btn {
+                padding: 12px 14px;
+                font-size: 12px;
+            }
+
+            .hero-art {
+                min-height: 205px;
+            }
+
+            .hero-logo {
+                width: 165px;
+                height: 165px;
+            }
+
+            .orbit {
+                width: 200px;
+                height: 200px;
+            }
+
+            .float-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            .float-icon--top {
+                right: 10%;
+            }
+
+            .float-icon--bottom {
+                left: 9%;
+            }
+
+            .features {
+                padding-right: 5%;
+                padding-left: 5%;
+            }
+
+            .feature-grid {
+                gap: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 
 <body>
@@ -287,38 +809,58 @@
 
         <div class="hero-content">
 
-            <img
-                src="{{ asset('images/logo.png') }}"
-                alt="KFHI Logo"
-                class="hero-logo"
-            >
+            <div class="hero-copy">
+                <div class="hero-eyebrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.2 7.5-9.8V6L12 3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    Secure, caring, connected
+                </div>
 
-            <h1>
-                KFHI <span>Child Management System</span>
-            </h1>
+                <h1>
+                    KFHI
+                    <span>Child Management System</span>
+                </h1>
 
-            <p>
-                A secure digital platform designed to manage children's
-                information, identification, attendance, events and
-                follow-up activities efficiently and securely.
-            </p>
+                <p>
+                    A secure digital platform designed to manage children's
+                    information, identification, attendance, events and
+                    follow-up activities efficiently and securely.
+                </p>
 
-            <div class="hero-buttons">
+                <div class="hero-buttons">
+                    <a href="{{ route('login') }}" class="primary-btn">
+                        Login to System
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </a>
 
-                <a
-                    href="{{ route('login') }}"
-                    class="primary-btn"
+                    
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit"></div>
+                <img
+                    src="{{ asset('images/logo.png') }}"
+                    alt=""
+                    class="hero-logo"
                 >
-                    Login to System
-                </a>
-
-                <a
-                    href="#features"
-                    class="secondary-btn"
-                >
-                    Learn More
-                </a>
-
+                <div class="float-icon float-icon--top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/>
+                        <path d="M8.5 12h2l1-2.5 1.5 5 1-2.5h1.5"/>
+                    </svg>
+                </div>
+                <div class="float-icon float-icon--bottom">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="9" cy="8" r="3"/>
+                        <path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/>
+                        <path d="M16 11a3 3 0 1 0 0-6M17 14h1a3.5 3.5 0 0 1 3.5 3.5V20"/>
+                    </svg>
+                </div>
             </div>
 
         </div>
@@ -330,12 +872,22 @@
 
     <section class="features" id="features">
 
+        <div class="features-heading">
+            <span>Built for better care</span>
+            <h2>Everything in one place</h2>
+        </div>
+
         <div class="feature-grid">
 
             <div class="feature-card">
 
                 <div class="feature-icon">
-                    QR
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"/>
+                    </svg>
                 </div>
 
                 <h3>
@@ -354,7 +906,10 @@
             <div class="feature-card">
 
                 <div class="feature-icon">
-                    ✓
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/>
+                    </svg>
                 </div>
 
                 <h3>
@@ -372,7 +927,10 @@
             <div class="feature-card">
 
                 <div class="feature-icon">
-                    +
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.5"/>
+                        <path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M19 8v6M16 11h6"/>
+                    </svg>
                 </div>
 
                 <h3>

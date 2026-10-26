@@ -331,6 +331,7 @@
         }
     </style>
     @yield('styles')
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body>
 

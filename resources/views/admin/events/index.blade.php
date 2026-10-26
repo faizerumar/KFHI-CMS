@@ -15,107 +15,140 @@
     .events-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 20px;
+        gap: 16px;
     }
 
     .event-card {
-        background: #f4faf5;
-        border-radius: 18px;
-        padding: 24px;
-        box-shadow: 5px 5px 16px rgba(0, 70, 30, 0.07);
-        border: 1px solid #e1eee4;
+        background: var(--white, #fff);
+        border-radius: 16px;
+        padding: 21px;
+        box-shadow: 0 2px 5px #14233605;
+        border: 1px solid var(--line, #e3e9ee);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .event-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(0, 70, 30, 0.12);
-        border-color: #bcdac5;
+        box-shadow: 0 8px 20px #14233608;
+        border-color: var(--mint, #36c99a);
     }
 
     .event-code {
         display: inline-block;
         font-family: monospace;
         font-weight: 700;
-        font-size: 12px;
-        color: #27733f;
-        background: #e3f1e7;
+        font-size: 11px;
+        color: #087a56;
+        background: #e9fbf3;
         padding: 4px 10px;
-        border-radius: 8px;
+        border-radius: 20px;
         margin-bottom: 12px;
     }
 
     .event-card h2 {
-        font-size: 18px;
-        color: #205c34;
+        font-size: 15px;
+        color: var(--ink, #142336);
         margin-bottom: 12px;
-        line-height: 1.3;
+        line-height: 1.4;
     }
 
     .event-info {
-        font-size: 13px;
-        color: #556c5c;
+        font-size: 12px;
+        color: var(--muted, #718096);
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        margin-bottom: 20px;
+        gap: 6px;
+        margin-bottom: 18px;
         padding: 12px;
-        background: #ffffff;
-        border-radius: 10px;
-        border: 1px solid #e4efe7;
+        background: var(--canvas, #f7f9fc);
+        border-radius: 12px;
+        border: 1px solid var(--line, #e3e9ee);
+    }
+
+    .event-info strong {
+        color: var(--ink, #142336);
     }
 
     .event-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 6px;
         align-items: center;
-        border-top: 1px solid #dce8df;
-        padding-top: 15px;
+        border-top: 1px solid var(--line, #e3e9ee);
+        padding-top: 14px;
     }
 
     .btn-small {
-        padding: 7px 11px;
+        padding: 6px 10px;
         border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .btn-view { background: #eaf6ff; color: #12618b; }
+    .btn-view:hover { background: #d3edff; }
+
+    .btn-attendance { background: #e9fbf3; color: #087a56; }
+    .btn-attendance:hover { background: #d7f5e9; }
+
+    .btn-questionnaire { background: #f3edff; color: #7137b4; }
+    .btn-questionnaire:hover { background: #e5d8ff; }
+
+    .btn-edit { background: #fff6df; color: #ac5e0b; }
+    .btn-edit:hover { background: #fdecc5; }
+
+    .btn-delete { background: #fbeaea; color: #b33a3a; }
+    .btn-delete:hover { background: #f7dada; }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        background: var(--white, #fff);
+        border-radius: 16px;
+        border: 1px solid var(--line, #e3e9ee);
+        box-shadow: 0 2px 5px #14233605;
+    }
+
+    .empty-state h2 {
+        color: var(--ink, #142336);
+        margin-bottom: 6px;
+        font-size: 16px;
+    }
+
+    .empty-state p {
+        color: var(--muted, #718096);
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .btn-theme-primary {
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: var(--green, #07835e);
+        color: #fff;
         font-size: 12px;
         font-weight: 600;
         text-decoration: none;
         border: none;
         cursor: pointer;
+        transition: background 0.15s;
     }
-
-    .btn-view { background: #e0f0e3; color: #236b3b; }
-    .btn-attendance { background: #e6f0fa; color: #1e5a8f; }
-    .btn-questionnaire { background: #f2eaf7; color: #6d3a8e; }
-    .btn-edit { background: #eaf1ed; color: #355d44; }
-    .btn-delete { background: #fbeaea; color: #b33a3a; }
-
-    .empty-state {
-        text-align: center;
-        padding: 60px 20px;
-        background: #f4faf5;
-        border-radius: 18px;
-        border: 1px solid #e1eee4;
-    }
-
-    .empty-state h2 {
-        color: #205c34;
-        margin-bottom: 8px;
-    }
-
-    .empty-state p {
-        color: #798b7e;
-        margin-bottom: 20px;
+    .btn-theme-primary:hover {
+        background: var(--forest-2, #075b46);
     }
 </style>
 @endsection
 
 @section('content')
 <div class="top-actions">
-    <a href="{{ route('events.create') }}" class="btn btn-primary">
+    <a href="{{ route('events.create') }}" class="btn-theme-primary">
         + Create New Event
     </a>
 </div>
@@ -160,7 +193,7 @@
     <div class="empty-state">
         <h2>No Events Created Yet</h2>
         <p>Create your first KFHI event to track attendance and deploy questionnaires.</p>
-        <a href="{{ route('events.create') }}" class="btn btn-primary">+ Create First Event</a>
+        <a href="{{ route('events.create') }}" class="btn-theme-primary">+ Create First Event</a>
     </div>
 @endif
 @endsection

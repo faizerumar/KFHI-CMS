@@ -6,20 +6,28 @@
 
 @section('styles')
 <style>
+    :root {
+        --user-form-forest: #063c30;
+        --user-form-green: #07835e;
+        --user-form-ink: #142336;
+        --user-form-muted: #718096;
+        --user-form-line: #e3e9ee;
+    }
+
     .form-card {
-        background: #f4faf5;
-        border-radius: 18px;
-        padding: 30px;
-        box-shadow: 5px 5px 16px rgba(0, 70, 30, 0.07);
-        border: 1px solid #e1eee4;
         max-width: 900px;
         margin: 0 auto;
+        padding: 26px;
+        border: 1px solid var(--user-form-line);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(20, 35, 54, .04);
     }
 
     .form-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
     }
 
     .full-width {
@@ -27,45 +35,60 @@
     }
 
     .info-box {
-        background: #e8f4ec;
-        border-left: 4px solid #2e7d4f;
-        padding: 14px 18px;
-        border-radius: 8px;
-        color: #2e593c;
-        font-size: 13px;
+        padding: 14px 16px;
+        border: 1px solid #c9eddd;
+        border-left: 4px solid var(--user-form-green);
+        border-radius: 10px;
+        background: #e9f8f1;
+        color: #176b4d;
+        font-size: 12px;
         line-height: 1.5;
     }
 
     .form-group label {
         display: block;
-        font-size: 13px;
-        font-weight: 700;
-        color: #2b5638;
         margin-bottom: 7px;
+        color: #34465b;
+        font-size: 12px;
+        font-weight: 700;
     }
 
     .form-group input,
     .form-group select {
         width: 100%;
-        padding: 11px 14px;
-        border: 1.5px solid #c9decb;
-        border-radius: 10px;
-        background: #ffffff;
-        font-size: 14px;
-        color: #223c2a;
+        min-height: 43px;
+        padding: 10px 12px;
+        border: 1px solid #d7e1e8;
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: var(--user-form-ink);
+        font-size: 13px;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .form-group input[type="file"] {
+        min-height: 43px;
+        padding: 7px 9px;
+        background: #fbfcfd;
+        color: var(--user-form-muted);
+        font-size: 12px;
     }
 
     .form-group input:focus,
     .form-group select:focus {
-        outline: none;
-        border-color: #2e7d4f;
-        box-shadow: 0 0 0 3px rgba(46, 125, 79, 0.15);
+        border-color: #168568;
+        box-shadow: 0 0 0 3px rgba(8, 121, 87, .12);
+    }
+
+    .form-group input::placeholder {
+        color: #9aa6b4;
     }
 
     .error-msg {
-        color: #b33a3a;
-        font-size: 12px;
         margin-top: 5px;
+        color: #a43a35;
+        font-size: 12px;
         font-weight: 600;
     }
 
@@ -73,14 +96,59 @@
         display: flex;
         justify-content: flex-end;
         gap: 12px;
-        margin-top: 30px;
-        padding-top: 20px;
-        border-top: 1px solid #dce8de;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--user-form-line);
+    }
+
+    .form-actions .btn-primary {
+        background: var(--user-form-green);
+        box-shadow: 0 4px 12px rgba(8, 121, 87, .18);
+    }
+
+    .form-actions .btn-primary:hover {
+        background: var(--user-form-forest);
+    }
+
+    .form-actions .btn-secondary {
+        background: #eaf1ed;
+        color: #315a49;
+    }
+
+    .form-actions .btn-secondary:hover {
+        background: #dce9e2;
+    }
+
+    .form-actions .btn:focus-visible,
+    .back-link:focus-visible {
+        outline: 3px solid rgba(54, 201, 154, .7);
+        outline-offset: 2px;
     }
 
     @media (max-width: 700px) {
         .form-grid {
             grid-template-columns: 1fr;
+        }
+
+        .form-card {
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .form-card {
+            padding: 16px;
+            border-radius: 13px;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+            gap: 9px;
+        }
+
+        .form-actions .btn {
+            justify-content: center;
+            width: 100%;
         }
     }
 </style>
@@ -88,7 +156,7 @@
 
 @section('content')
 <div style="margin-bottom: 20px;">
-    <a href="{{ route('users.index') }}" class="btn btn-secondary">
+    <a href="{{ route('users.index') }}" class="btn btn-secondary back-link">
         &larr; Back to User Management
     </a>
 </div>

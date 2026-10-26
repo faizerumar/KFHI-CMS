@@ -7,23 +7,24 @@
 @section('styles')
 <style>
     .card {
-        background: #f4faf5;
-        border-radius: 18px;
-        padding: 24px;
-        box-shadow: 5px 5px 16px rgba(0, 70, 30, 0.07);
-        border: 1px solid #e1eee4;
+        background: var(--white, #fff);
+        border-radius: 16px;
+        padding: 21px;
+        box-shadow: 0 2px 5px #14233605;
+        border: 1px solid var(--line, #e3e9ee);
+        margin-bottom: 20px;
     }
 
     .top-actions {
         display: flex;
         justify-content: flex-end;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
 
     .filter-card {
-        background: #e8f4ec;
-        border: 1px solid #d2e4d7;
-        border-radius: 12px;
+        background: var(--canvas, #f7f9fc);
+        border: 1px solid var(--line, #e3e9ee);
+        border-radius: 14px;
         padding: 16px;
         margin-bottom: 20px;
         display: flex;
@@ -32,11 +33,28 @@
         align-items: center;
     }
 
+    .filter-input, .filter-select {
+        flex: 1;
+        min-width: 240px;
+        padding: 10px 14px;
+        border: 1px solid var(--line, #e3e9ee);
+        border-radius: 10px;
+        font-size: 13px;
+        background: var(--white, #fff);
+        color: var(--ink, #142336);
+        outline: none;
+        transition: border-color 0.15s;
+    }
+
+    .filter-input:focus, .filter-select:focus {
+        border-color: var(--mint, #36c99a);
+    }
+
     .table-wrapper {
         overflow-x: auto;
-        background: #ffffff;
+        background: var(--white, #fff);
         border-radius: 12px;
-        border: 1px solid #e0ede4;
+        border: 1px solid var(--line, #e3e9ee);
     }
 
     table {
@@ -46,43 +64,50 @@
     }
 
     th {
-        background: #e3f0e6;
-        color: #245c3a;
+        background: #f3f6f9;
+        color: var(--muted, #718096);
         text-align: left;
-        padding: 14px 12px;
+        padding: 13px 14px;
         font-weight: 700;
-        border-bottom: 2px solid #cfe0d3;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--line, #e3e9ee);
     }
 
     td {
-        padding: 12px;
-        border-bottom: 1px solid #e8f1eb;
-        color: #3b5042;
+        padding: 14px;
+        border-bottom: 1px solid var(--line, #e3e9ee);
+        color: var(--ink, #142336);
         vertical-align: middle;
     }
 
+    tr:last-child td {
+        border-bottom: none;
+    }
+
     tr:hover td {
-        background: #f7fbf8;
+        background: var(--canvas, #f7f9fc);
     }
 
     .primary-badge {
         display: inline-block;
-        padding: 4px 10px;
-        border-radius: 12px;
-        font-size: 11px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
         font-weight: 700;
-        background: #d3f3db;
-        color: #1e7033;
+        background: #e9fbf3;
+        color: #087a56;
     }
 
     .secondary-badge {
         display: inline-block;
-        padding: 4px 10px;
-        border-radius: 12px;
-        font-size: 11px;
-        font-weight: 600;
-        background: #edf4fe;
-        color: #2a6496;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        background: #f3f6f9;
+        color: #68788c;
     }
 
     .actions {
@@ -92,35 +117,77 @@
     }
 
     .action-btn {
-        padding: 6px 10px;
-        border-radius: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .view-btn { background: #eaf6ff; color: #12618b; }
+    .view-btn:hover { background: #d3edff; }
+
+    .edit-btn { background: #fff6df; color: #ac5e0b; }
+    .edit-btn:hover { background: #fdecc5; }
+
+    .del-btn { background: #fbeaea; color: #b33a3a; }
+    .del-btn:hover { background: #f7dada; }
+
+    .btn-theme-primary {
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: var(--green, #07835e);
+        color: #fff;
         font-size: 12px;
         font-weight: 600;
         text-decoration: none;
         border: none;
         cursor: pointer;
+        transition: background 0.15s;
+    }
+    .btn-theme-primary:hover {
+        background: var(--forest-2, #075b46);
     }
 
-    .view-btn { background: #eaf4ed; color: #2f7045; }
-    .view-btn:hover { background: #dceee1; }
-
-    .edit-btn { background: #edf4fe; color: #2a6496; }
-    .edit-btn:hover { background: #d9e8fb; }
-
-    .del-btn { background: #fbeaea; color: #b33a3a; }
-    .del-btn:hover { background: #f7dada; }
+    .btn-theme-secondary {
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: var(--white, #fff);
+        color: var(--muted, #718096);
+        border: 1px solid var(--line, #e3e9ee);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+    .btn-theme-secondary:hover {
+        background: var(--canvas, #f7f9fc);
+    }
 
     .empty {
         text-align: center;
-        padding: 50px 20px;
-        color: #7b887f;
+        padding: 45px 20px;
+        color: var(--muted, #718096);
+    }
+    .empty h3 {
+        margin: 0 0 5px;
+        color: var(--ink, #142336);
+        font-size: 15px;
+    }
+    .empty p {
+        margin: 0;
+        font-size: 12px;
     }
 </style>
 @endsection
 
 @section('content')
 <div class="top-actions">
-    <a href="{{ route('guardians.create') }}" class="btn btn-primary">
+    <a href="{{ route('guardians.create') }}" class="btn-theme-primary">
         + Add New Guardian
     </a>
 </div>
@@ -132,10 +199,10 @@
             name="search"
             value="{{ request('search') }}"
             placeholder="Search guardian, child code, or phone..."
-            style="flex: 1; min-width: 250px; padding: 10px 14px; border: 1px solid #c9decb; border-radius: 8px; font-size: 13px;"
+            class="filter-input"
         >
 
-        <select name="relationship" style="padding: 10px 14px; border: 1px solid #c9decb; border-radius: 8px; font-size: 13px; background: #fff;">
+        <select name="relationship" class="filter-select">
             <option value="">All Relationships</option>
             <option value="Father" {{ request('relationship') === 'Father' ? 'selected' : '' }}>Father</option>
             <option value="Mother" {{ request('relationship') === 'Mother' ? 'selected' : '' }}>Mother</option>
@@ -144,8 +211,8 @@
             <option value="Other" {{ request('relationship') === 'Other' ? 'selected' : '' }}>Other</option>
         </select>
 
-        <button type="submit" class="btn btn-primary">Search</button>
-        <a href="{{ route('guardians.index') }}" class="btn btn-secondary">Clear</a>
+        <button type="submit" class="btn-theme-primary">Search</button>
+        <a href="{{ route('guardians.index') }}" class="btn-theme-secondary">Clear</a>
     </form>
 
     <div class="table-wrapper">
@@ -171,7 +238,7 @@
                             <td>
                                 @if($guardian->child)
                                     <div><strong>{{ $guardian->child->first_name }} {{ $guardian->child->last_name }}</strong></div>
-                                    <small style="color: #6d8474; font-family: monospace;">{{ $guardian->child->child_code }}</small>
+                                    <small style="color: var(--muted); font-family: monospace;">{{ $guardian->child->child_code }}</small>
                                 @else
                                     <span style="color: #b33a3a;">Child unavailable</span>
                                 @endif

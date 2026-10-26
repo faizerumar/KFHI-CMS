@@ -274,6 +274,7 @@
         @media(max-width:760px) { .main-content { padding:0 16px 28px; }.header { min-height:58px; margin-bottom:14px; }.welcome { padding:21px; }.quick-actions { grid-template-columns:1fr; }.section { padding:16px; } }
         @media(max-width:420px) { .stats { grid-template-columns:1fr; }.header { align-items:flex-start; flex-direction:column; padding:12px 0; }.header > div { text-align:left; } }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 
 <body>

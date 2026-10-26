@@ -48,6 +48,7 @@
         @media(max-width:560px) { .topbar { padding:14px 4%; } .stats,.filters { grid-template-columns:1fr 1fr; } .filter-actions { grid-column:1/-1; } .table-heading { align-items:flex-start; flex-direction:column; } }
     </style>
     <link rel="stylesheet" href="{{ asset('css/child-officer-sidebar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body>
 <div class="officer-app-shell">

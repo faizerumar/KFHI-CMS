@@ -41,6 +41,7 @@
             .main { width: 100%; margin-left: 0; padding: 0 16px 28px; }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 <body>
 <div class="layout">
@@ -49,7 +50,7 @@
     <main class="main">
         <header class="topbar">
             <div><span class="crumb">Workspace / Overview</span><h1>Dashboard</h1></div>
-            <div class="topbar-right"><span class="system-pill">System overview</span><span class="user-chip" aria-label="{{ auth()->user()->name }}">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span></div>
+            <div class="topbar-right"><span class="system-pill">Online</span><span class="user-chip" aria-label="{{ auth()->user()->name }}">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span></div>
         </header>
 
         <section class="hero">
