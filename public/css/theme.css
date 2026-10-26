@@ -53,7 +53,7 @@ body {
 .primary-button,
 .button:not(.secondary),
 .visit-form button,
-    button[type="submit"]:not(.logout-button):not(.officer-logout):not(.secondary):not(.btn-secondary):not(.btn-light):not(.btn-danger):not(.danger):not(.delete):not(.delete-btn):not(.revoke) {
+button[type="submit"]:not(.logout-button):not(.officer-logout):not(.secondary):not(.btn-secondary):not(.btn-light):not(.btn-danger):not(.danger):not(.delete):not(.delete-btn):not(.revoke):not(.theme-toggle-btn) {
     background-color: var(--green) !important;
     color: #fff !important;
 }
@@ -89,3 +89,483 @@ input[type="radio"] {
 th {
     background-color: var(--canvas);
 }
+
+/* Theme Switcher Button */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #cce3d8;
+    background: #00a865;
+    color: #063c30;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    line-height: 1.2;
+}
+
+#global-theme-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+}
+
+.theme-toggle-btn:hover {
+    background: #d5f2e5;
+    border-color: #07835e;
+    transform: translateY(-1px);
+}
+
+.theme-toggle-btn .theme-toggle-icon {
+    font-size: 13px;
+    display: inline-block;
+}
+
+/* ========================================================
+   DARK MODE THEME: Black Background & Forest Green / Mint Texts
+   ======================================================== */
+html.dark-mode,
+html[data-theme="dark"],
+body.dark-mode,
+body[data-theme="dark"] {
+    --forest: #021a14;
+    --forest-hover: #063c25;
+    --green: #095739;
+    --green-hover: #075b42;
+    --mint: #3edba8;
+    --ink: #3dd69b;
+    --muted: #2f9472;
+    --line: #082920;
+    --canvas: #000000;
+    --white: #050d0a;
+    background-color: #002b22 !important;
+    color: #36c97f !important;
+}
+
+html.dark-mode body,
+html[data-theme="dark"] body {
+    background-color: #000000 !important;
+    color: #36c984 !important;
+}
+
+/* Dark mode theme switcher button styling */
+html.dark-mode .theme-toggle-btn,
+html[data-theme="dark"] .theme-toggle-btn {
+    background: #041a13 !important;
+    border-color: #084d38 !important;
+    color: #5bebbe !important;
+    box-shadow: 0 0 10px rgba(7, 131, 94, 0.2);
+}
+
+html.dark-mode .theme-toggle-btn:hover,
+html[data-theme="dark"] .theme-toggle-btn:hover {
+    background: #062b20 !important;
+    border-color: #36c99a !important;
+    color: #55f3be !important;
+}
+
+/* Cards, containers, panels, modals */
+html.dark-mode .card,
+html[data-theme="dark"] .card,
+html.dark-mode .stat-card,
+html[data-theme="dark"] .stat-card,
+html.dark-mode .panel,
+html[data-theme="dark"] .panel,
+html.dark-mode .user-info,
+html[data-theme="dark"] .user-info,
+html.dark-mode .table-wrapper,
+html[data-theme="dark"] .table-wrapper,
+html.dark-mode .quick-action,
+html[data-theme="dark"] .quick-action,
+html.dark-mode .upcoming-item,
+html[data-theme="dark"] .upcoming-item,
+html.dark-mode .questionnaire-card,
+html[data-theme="dark"] .questionnaire-card,
+html.dark-mode .header,
+html[data-theme="dark"] .header,
+html.dark-mode .detail-card,
+html[data-theme="dark"] .detail-card,
+html.dark-mode .info-card,
+html[data-theme="dark"] .info-card,
+html.dark-mode .summary-card,
+html[data-theme="dark"] .summary-card,
+html.dark-mode .chart-card,
+html[data-theme="dark"] .chart-card,
+html.dark-mode .filter-bar,
+html[data-theme="dark"] .filter-bar,
+html.dark-mode .filters,
+html[data-theme="dark"] .filters,
+html.dark-mode .custom-field-row,
+html[data-theme="dark"] .custom-field-row,
+html.dark-mode .card-header,
+html[data-theme="dark"] .card-header {
+    background: #202825 !important;
+    border-color: #082920 !important;
+    color: #00ffae !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Sidebar in dark mode */
+html.dark-mode .sidebar,
+html[data-theme="dark"] .sidebar,
+html.dark-mode .officer-sidebar,
+html[data-theme="dark"] .officer-sidebar {
+    background: #202825 !important;
+    border-color: #082920 !important;
+}
+
+/* Headings and Titles */
+html.dark-mode h1,
+html[data-theme="dark"] h1,
+html.dark-mode h2,
+html[data-theme="dark"] h2,
+html.dark-mode h3,
+html[data-theme="dark"] h3,
+html.dark-mode h4,
+html[data-theme="dark"] h4,
+html.dark-mode h5,
+html[data-theme="dark"] h5,
+html.dark-mode h6,
+html[data-theme="dark"] h6,
+html.dark-mode .topbar h1,
+html[data-theme="dark"] .topbar h1,
+html.dark-mode .page-title,
+html[data-theme="dark"] .page-title,
+html.dark-mode .card-header h2,
+html[data-theme="dark"] .card-header h2,
+html.dark-mode .brand h2,
+html[data-theme="dark"] .brand h2,
+html.dark-mode strong,
+html[data-theme="dark"] strong {
+    color: hsl(0, 0%, 100%) !important;
+}
+
+/* Secondary/muted text */
+html.dark-mode p,
+html[data-theme="dark"] p,
+html.dark-mode span:not(.theme-toggle-icon):not(.badge):not(.system-pill):not(.status-badge),
+html[data-theme="dark"] span:not(.theme-toggle-icon):not(.badge):not(.system-pill):not(.status-badge),
+html.dark-mode small,
+html[data-theme="dark"] small,
+html.dark-mode label,
+html[data-theme="dark"] label,
+html.dark-mode .crumb,
+html[data-theme="dark"] .crumb,
+html.dark-mode .stat-label,
+html[data-theme="dark"] .stat-label,
+html.dark-mode .legend-item,
+html[data-theme="dark"] .legend-item,
+html.dark-mode .bar-label,
+html[data-theme="dark"] .bar-label,
+html.dark-mode .bar-count,
+html[data-theme="dark"] .bar-count,
+html.dark-mode .card-header p,
+html[data-theme="dark"] .card-header p {
+    color: #8edcab !important;
+}
+
+/* Stat numbers and highlighted figures */
+html.dark-mode .stat-number,
+html[data-theme="dark"] .stat-number,
+html.dark-mode .stat-value,
+html[data-theme="dark"] .stat-value,
+html.dark-mode .stat-val,
+html[data-theme="dark"] .stat-val {
+    color: #42f0b7 !important;
+}
+
+/* Topbar in dark mode */
+html.dark-mode .topbar,
+html[data-theme="dark"] .topbar {
+    border-bottom-color: #082920 !important;
+}
+
+/* System pill & user chip in dark mode */
+html.dark-mode .system-pill,
+html[data-theme="dark"] .system-pill {
+    background: #05261c !important;
+    color: #36c99a !important;
+    border: 1px solid #084d38 !important;
+}
+
+html.dark-mode .user-chip,
+html[data-theme="dark"] .user-chip {
+    background: #084332 !important;
+    color: #42f0b7 !important;
+}
+
+/* Form inputs & controls */
+html.dark-mode input,
+html[data-theme="dark"] input,
+html.dark-mode select,
+html[data-theme="dark"] select,
+html.dark-mode textarea,
+html[data-theme="dark"] textarea {
+    background-color: #23312b !important;
+    color: #4ef0b7 !important;
+    border: 1px solid #0b3d2f !important;
+}
+
+html.dark-mode input:focus,
+html[data-theme="dark"] input:focus,
+html.dark-mode select:focus,
+html[data-theme="dark"] select:focus,
+html.dark-mode textarea:focus,
+html[data-theme="dark"] textarea:focus {
+    border-color: #36c99a !important;
+    box-shadow: 0 0 0 3px rgba(54, 201, 154, 0.15) !important;
+    outline: none !important;
+}
+
+/* Tables */
+html.dark-mode table,
+html[data-theme="dark"] table {
+    background-color: #040d0a !important;
+    color: #36c99a !important;
+}
+
+html.dark-mode th,
+html[data-theme="dark"] th {
+    background-color: #021a14 !important;
+    color: #4ef0b7 !important;
+    border-bottom: 1px solid #0b3d2f !important;
+}
+
+html.dark-mode td,
+html[data-theme="dark"] td {
+    border-bottom: 1px solid #082920 !important;
+    color: #2ea77d !important;
+}
+
+html.dark-mode tr:hover td,
+html[data-theme="dark"] tr:hover td {
+    background-color: #051a14 !important;
+}
+
+/* Links */
+html.dark-mode a:not(.btn):not(.add-child-btn):not(.quick-action):not(.nav a),
+html[data-theme="dark"] a:not(.btn):not(.add-child-btn):not(.quick-action):not(.nav a) {
+    color: #36c99a !important;
+}
+
+html.dark-mode a:hover:not(.btn):not(.add-child-btn):not(.quick-action):not(.nav a),
+html[data-theme="dark"] a:hover:not(.btn):not(.add-child-btn):not(.quick-action):not(.nav a) {
+    color: #55f3be !important;
+}
+
+/* Secondary buttons */
+html.dark-mode .btn-secondary,
+html[data-theme="dark"] .btn-secondary,
+html.dark-mode .cancel-btn,
+html[data-theme="dark"] .cancel-btn {
+    background: #05261c !important;
+    color: #36c99a !important;
+    border: 1px solid #0a4d38 !important;
+}
+
+html.dark-mode .btn-secondary:hover,
+html[data-theme="dark"] .btn-secondary:hover,
+html.dark-mode .cancel-btn:hover,
+html[data-theme="dark"] .cancel-btn:hover {
+    background: #083c2d !important;
+    color: #55f3be !important;
+}
+
+/* Tone icons & tags */
+html.dark-mode .tone-green,
+html[data-theme="dark"] .tone-green {
+    background: #052b1f !important;
+    color: #36c99a !important;
+}
+
+html.dark-mode .tone-gold,
+html[data-theme="dark"] .tone-gold {
+    background: #241c03 !important;
+    color: #e5b338 !important;
+}
+
+html.dark-mode .tone-blue,
+html[data-theme="dark"] .tone-blue {
+    background: #041c2b !important;
+    color: #38b3f6 !important;
+}
+
+html.dark-mode .tone-purple,
+html[data-theme="dark"] .tone-purple {
+    background: #1c082b !important;
+    color: #b56ff6 !important;
+}
+
+html.dark-mode .stat-tag,
+html[data-theme="dark"] .stat-tag,
+html.dark-mode .count-tag,
+html[data-theme="dark"] .count-tag {
+    background: #041a13 !important;
+    color: #36c99a !important;
+    border: 1px solid #084230 !important;
+}
+
+/* Notice & empty states */
+html.dark-mode .notice,
+html[data-theme="dark"] .notice {
+    background: #1a1603 !important;
+    color: #e5b338 !important;
+    border-left-color: #c9931b !important;
+}
+
+html.dark-mode .empty-messages,
+html[data-theme="dark"] .empty-messages {
+    background: #020f0b !important;
+    border-color: #09382b !important;
+    color: #2b8b6a !important;
+}
+
+html.dark-mode .donut:after,
+html[data-theme="dark"] .donut:after {
+    background: #040d0a !important;
+}
+
+/* Activity feed items */
+html.dark-mode .activity,
+html[data-theme="dark"] .activity {
+    border-bottom-color: #082920 !important;
+}
+
+/* Tabs */
+html.dark-mode .tab-btn,
+html[data-theme="dark"] .tab-btn {
+    background: #041a13 !important;
+    color: #2ea77d !important;
+    border: 1px solid #082920 !important;
+}
+
+html.dark-mode .tab-btn.active,
+html[data-theme="dark"] .tab-btn.active {
+    background: #087952 !important;
+    color: #d89292 !important;
+}
+
+
+/* ========================================================
+   DARK MODE FIXES (append at the END of theme.css)
+   ======================================================== */
+
+/* 1. Card headers must NOT look like nested boxes inside cards */
+html.dark-mode .card-header,
+html[data-theme="dark"] .card-header {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+/* 2. Readable secondary text */
+html.dark-mode .activity p,
+html[data-theme="dark"] .activity p,
+html.dark-mode .quick-action small,
+html[data-theme="dark"] .quick-action small,
+html.dark-mode .card-header p,
+html[data-theme="dark"] .card-header p,
+html.dark-mode .stat-label,
+html[data-theme="dark"] .stat-label,
+html.dark-mode .bar-label,
+html[data-theme="dark"] .bar-label,
+html.dark-mode .bar-count,
+html[data-theme="dark"] .bar-count,
+html.dark-mode .empty-messages span,
+html[data-theme="dark"] .empty-messages span {
+    color: #b7e8d0 !important;
+}
+
+/* 3. Quick action tiles: flat, bordered, no heavy shadow */
+html.dark-mode .quick-action,
+html[data-theme="dark"] .quick-action {
+    background: #1a211e !important;
+    border: 1px solid #2a3a33 !important;
+    box-shadow: none !important;
+}
+html.dark-mode .quick-action:hover,
+html[data-theme="dark"] .quick-action:hover {
+    border-color: #36c99a !important;
+}
+
+/* 4. Sidebar icons: clearer in dark mode */
+html.dark-mode .nav a .nav-icon,
+html[data-theme="dark"] .nav a .nav-icon {
+    background: rgba(255,255,255,.10) !important;
+    color: #7ff0c6 !important;
+}
+html.dark-mode .nav a.active .nav-icon,
+html[data-theme="dark"] .nav a.active .nav-icon {
+    color: #fff !important;
+}
+
+/* 5. Chart gridlines + baseline in dark mode */
+html.dark-mode .bar-chart,
+html[data-theme="dark"] .bar-chart {
+    --grid: #2b3a34;
+    border-bottom-color: #3a4d45 !important;
+}
+
+/* 6. Empty-state button */
+html.dark-mode .empty-cta,
+html[data-theme="dark"] .empty-cta {
+    background: #0a8a62 !important;
+    color: #fff !important;
+}
+.empty-cta { background: var(--green) !important; color: #fff !important; }
+
+
+/* ========================================================
+   DARK MODE: User Management rows (white containers fix)
+   ======================================================== */
+html.dark-mode .user-card,
+html[data-theme="dark"] .user-card {
+    background: #151c19 !important;
+    border: 1px solid #2a3a33 !important;
+    box-shadow: none !important;
+}
+html.dark-mode .user-card:hover,
+html[data-theme="dark"] .user-card:hover {
+    border-color: #36c99a !important;
+}
+html.dark-mode .user-name,
+html[data-theme="dark"] .user-name { color: #ffffff !important; }
+html.dark-mode .system-role,
+html[data-theme="dark"] .system-role { color: #b7e8d0 !important; }
+html.dark-mode .user-divider,
+html[data-theme="dark"] .user-divider { background: #2a3a33 !important; }
+html.dark-mode .detail-label,
+html[data-theme="dark"] .detail-label { color: #8edcab !important; }
+html.dark-mode .detail-value,
+html[data-theme="dark"] .detail-value { color: #ffffff !important; }
+
+html.dark-mode .status-active,
+html[data-theme="dark"] .status-active { background: #0b3a2b !important; color: #5ff0bd !important; }
+html.dark-mode .status-inactive,
+html[data-theme="dark"] .status-inactive { background: #3a1513 !important; color: #ff9d98 !important; }
+
+html.dark-mode .action-btn.edit-btn,
+html[data-theme="dark"] .action-btn.edit-btn { background: #0b3a2b !important; color: #5ff0bd !important; }
+html.dark-mode .action-btn.edit-btn:hover,
+html[data-theme="dark"] .action-btn.edit-btn:hover { background: #0e4d39 !important; color: #fff !important; }
+html.dark-mode .action-btn.delete-btn,
+html[data-theme="dark"] .action-btn.delete-btn { background: #3a1513 !important; color: #ff9d98 !important; }
+html.dark-mode .action-btn.delete-btn:hover,
+html[data-theme="dark"] .action-btn.delete-btn:hover { background: #4d1b18 !important; }
+
+html.dark-mode .profile-placeholder,
+html[data-theme="dark"] .profile-placeholder { background: #0b3a2b !important; border-color: #146348 !important; color: #5ff0bd !important; }
+html.dark-mode .profile-image,
+html[data-theme="dark"] .profile-image { background: #ffffff !important; border-color: #146348 !important; }
+
+html.dark-mode .empty,
+html[data-theme="dark"] .empty { color: #b7e8d0 !important; }
+html.dark-mode .empty strong,
+html[data-theme="dark"] .empty strong { color: #fff !important; }
+html.dark-mode .list-toolbar p,
+html[data-theme="dark"] .list-toolbar p { color: #b7e8d0 !important; }

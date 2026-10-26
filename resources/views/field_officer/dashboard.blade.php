@@ -82,6 +82,7 @@
         @media(max-width:420px) { .header { align-items:flex-start; flex-direction:column; padding:12px 0; }.stats { grid-template-columns:1fr 1fr; }.summary-grid { grid-template-columns:1fr 1fr; } }
     </style>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 <body>
 <div class="officer-app-shell">

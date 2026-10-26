@@ -12,6 +12,7 @@
         body{background:#f7f9fc}.sidebar{background:#063c30;border-right:1px solid rgba(255,255,255,.12);color:#d8eee6}.brand{color:#fff}.brand-subtitle{color:#8ab8a9}.side-nav a{color:#b9d8ce}.side-nav a.active,.side-nav a:hover{background:#0a684f;color:#fff}.logout-button{background:rgba(255,255,255,.07);color:#d1e7de}.logout-button:hover{background:rgba(255,255,255,.14)}
     </style>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 <body>
 <div class="shell">

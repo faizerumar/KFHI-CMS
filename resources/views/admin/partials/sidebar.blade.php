@@ -6,18 +6,18 @@
 
     <nav class="nav" aria-label="Admin navigation">
         <div class="nav-title">Workspace</div>
-        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</a>
-        <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">♟</span>User Management</a>
+        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Dashboard</a>
+        <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg></span>User Management</a>
         @if(auth()->user()?->role === 'admin')
-            <a href="{{ route('admin.enumerator-invites.index') }}" class="{{ request()->routeIs('admin.enumerator-invites.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">↗</span>Enumerator Links</a>
+            <a href="{{ route('admin.enumerator-invites.index') }}" class="{{ request()->routeIs('admin.enumerator-invites.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>Enumerator Links</a>
         @endif
-        <a href="{{ route('children.index') }}" class="{{ request()->routeIs('children.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">♙</span>Children</a>
-        <a href="{{ route('guardians.index') }}" class="{{ request()->routeIs('guardians.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">♡</span>Guardians</a>
-        <a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">▰</span>Programs & Events</a>
-        <a href="{{ route('admin.follow-ups.index') }}" class="{{ request()->routeIs('admin.follow-ups.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">☷</span>Activities</a>
+        <a href="{{ route('children.index') }}" class="{{ request()->routeIs('children.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span>Children</a>
+        <a href="{{ route('guardians.index') }}" class="{{ request()->routeIs('guardians.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></span>Guardians</a>
+        <a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Programs & Events</a>
+        <a href="{{ route('admin.follow-ups.index') }}" class="{{ request()->routeIs('admin.follow-ups.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Activities</a>
 
         <div class="nav-title system-title">Insights</div>
-        <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true">⌁</span>Reports</a>
+        <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Reports</a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -44,10 +44,13 @@
         width: 260px;
         padding: 18px;
         overflow-y: auto;
+        scrollbar-width: none;          /* Firefox: hide scrollbar */
+        -ms-overflow-style: none;
         background: #063c30;
         color: #d8eee6;
         box-shadow: 8px 0 24px rgba(6, 60, 48, .12);
     }
+    .sidebar::-webkit-scrollbar { display: none; }  /* Chrome/Edge/Safari: hide scrollbar */
     .sidebar .brand {
         display: flex;
         align-items: center;
@@ -60,14 +63,14 @@
     .sidebar .brand img { width: 38px; height: 38px; margin: 0; object-fit: contain; }
     .sidebar .brand h2 { margin: 0; color: #fff; font-size: 14px; line-height: 1.25; letter-spacing: .7px; }
     .sidebar .brand p { margin: 3px 0 0; color: #6cdbb0; font-size: 10px; font-weight: 700; letter-spacing: .6px; }
-    .sidebar .nav { margin-top: 27px; }
+    .sidebar .nav { margin-top: 18px; }
     .sidebar .nav-title { margin: 0 10px 10px; color: #55cba1; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
     .sidebar .nav a {
         display: flex;
         align-items: center;
         gap: 11px;
-        margin: 3px 0;
-        padding: 11px 12px;
+        margin: 2px 0;
+        padding: 7px 12px;
         border-radius: 10px;
         color: #b9d8ce;
         font-size: 13px;
@@ -77,18 +80,18 @@
     }
     .sidebar .nav a .nav-icon {
         display: grid;
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
+        width: 26px;
+        height: 26px;
+        flex: 0 0 26px;
         place-items: center;
-        border-radius: 7px;
-        background: rgba(255,255,255,.07);
-        color: #8be0bd;
+        border-radius: 8px;
+        background: rgba(255,255,255,.10);
+        color: #a6f0d2;
         font-size: 13px;
     }
     .sidebar .nav a:hover, .sidebar .nav a.active { background: #0a684f; color: #fff; }
     .sidebar .nav a:hover .nav-icon, .sidebar .nav a.active .nav-icon { background: rgba(255,255,255,.12); color: #fff; }
-    .sidebar .nav .system-title { margin-top: 25px; }
+    .sidebar .nav .system-title { margin-top: 16px; }
     .sidebar .sidebar-bottom { width: 100%; margin-top: auto; padding-bottom: 62px; }
     .sidebar .sidebar-user {
         display: flex;
@@ -107,6 +110,13 @@
     .sidebar .logout-form { position: absolute; right: 18px; bottom: 20px; left: 18px; margin: 0; }
     .sidebar .logout-button { width: 100%; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 9px; background: rgba(255,255,255,.06); color: #d1e7de; font-size: 12px; font-weight: 600; cursor: pointer; }
     .sidebar .logout-button:hover { background: rgba(255,255,255,.12); }
+    /* Very short windows: compress further so nothing needs scrolling */
+    @media (max-height: 720px) {
+        .sidebar .nav { margin-top: 12px; }
+        .sidebar .nav a { padding: 5px 12px; margin: 1px 0; }
+        .sidebar .nav .system-title { margin-top: 10px; }
+        .sidebar .sidebar-bottom { padding-bottom: 56px; }
+    }
     @media (max-width: 900px) {
         .sidebar { width: 230px; }
         .sidebar .logout-form { right: 14px; left: 14px; }

@@ -275,6 +275,7 @@
         @media(max-width:420px) { .stats { grid-template-columns:1fr; }.header { align-items:flex-start; flex-direction:column; padding:12px 0; }.header > div { text-align:left; } }
     </style>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 
 <body>

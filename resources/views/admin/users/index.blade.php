@@ -234,6 +234,21 @@
         font-size: 11px;
     }
 
+
+    .list-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .list-toolbar h2 { margin:0; font-size:15px; }
+    .list-toolbar p { margin:3px 0 0; color:var(--users-muted); font-size:12px; }
+    .system-role { font-size:12px; }
+    .status { font-size:11px; }
+    .detail { font-size:12px; }
+    .detail-label { opacity:.75; }
+    .detail-value { font-weight:500; color:#526176; }
+    .action-btn { padding:8px 14px; font-size:12px; }
+    .actions { flex-shrink:0; }
+    @media (max-width: 760px) {
+        .user-card { flex-wrap:wrap; }
+        .user-card .actions { width:100%; justify-content:flex-end; }
+    }
     @media (max-width: 760px) {
         .card {
             padding: 14px;
@@ -305,13 +320,14 @@
 @endsection
 
 @section('content')
-<div class="top-actions">
-    <a href="{{ route('users.create') }}" class="btn btn-primary">
-        + Add New User
-    </a>
-</div>
-
 <div class="card">
+    <div class="list-toolbar">
+        <div>
+            <h2>All users</h2>
+            <p>{{ $users->count() }} {{ \Illuminate\Support\Str::plural('account', $users->count()) }}</p>
+        </div>
+        <a href="{{ route('users.create') }}" class="btn btn-primary">+ Add New User</a>
+    </div>
     <div class="user-list">
         @forelse($users as $user)
             <div class="user-card">
@@ -345,9 +361,9 @@
                         </div>
 
                         @if($user->status === 'active')
-                            <span class="status status-active">Active</span>
+                            <span class="status status-badge status-active">Active</span>
                         @else
-                            <span class="status status-inactive">Inactive</span>
+                            <span class="status status-badge status-inactive">Inactive</span>
                         @endif
                     </div>
 
@@ -356,20 +372,20 @@
                     <div class="user-details">
                         <div class="detail">
                             <span class="detail-label">Email:</span>
-                            <span>{{ $user->email }}</span>
+                            <strong class="detail-value">{{ $user->email }}</strong>
                         </div>
                         <div class="detail">
                             <span class="detail-label">Phone:</span>
-                            <span>{{ $user->phone ?? '-' }}</span>
+                            <strong class="detail-value">{{ $user->phone ?: '—' }}</strong>
                         </div>
                         <div class="detail">
                             <span class="detail-label">Username:</span>
-                            <span>{{ $user->username }}</span>
+                            <strong class="detail-value">{{ $user->username }}</strong>
                         </div>
                     </div>
+                </div>
 
-                    <div class="user-bottom">
-                        <div class="actions">
+                <div class="actions">
                             <a href="{{ route('users.show', $user) }}" class="action-btn edit-btn">
                                 View
                             </a>
@@ -385,8 +401,6 @@
                                 </button>
                             </form>
                         </div>
-                    </div>
-                </div>
             </div>
         @empty
             <div class="empty">
