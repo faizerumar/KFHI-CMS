@@ -68,11 +68,7 @@ class AuthController extends Controller
             case 'field_officer':
                 return redirect()->route('field_officer.dashboard');
         
-            case 'enumerator':
-                return redirect()->intended(
-                    route('enumerator.dashboard')
-                );
-        
+           
             default:
                 Auth::logout();
         

@@ -17,7 +17,7 @@
 
         body {
             margin: 0;
-            padding: 40px 20px;
+            padding: 120px 0px;
             font-family: Arial, Helvetica, sans-serif;
             background: #eef5f0;
             color: #244332;
@@ -85,13 +85,14 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 2mm;
+            gap: 0mm;
         }
 
         .brand-logo {
-            width: 11mm;
-            height: 7mm;
+            width: 16mm;
+            height: 12mm;
             object-fit: contain;
+            
         }
 
         .brand-text {
@@ -260,7 +261,7 @@
         */
 
         .qr-area {
-            width: 22mm;
+            width: 20mm;
 
             flex-shrink: 0;
 
@@ -268,15 +269,12 @@
             flex-direction: column;
 
             align-items: center;
-            justify-content: center;
+           
         }
 
         .qr-image {
-            width: 19mm;
-            height: 19mm;
-
-            display: block;
-
+            width: 22mm;
+            height: 22mm;
             background: #ffffff;
         }
 
@@ -512,11 +510,6 @@
             <div class="card-type">
 
                 CHILD ID CARD
-
-                <span>
-                    KFHI-CMS
-                </span>
-
             </div>
 
         </div>

@@ -15,7 +15,7 @@ class EnumeratorInviteController extends Controller
     public function index(): View
     {
         abort_unless(auth()->user()->role === 'admin', 403);
-        $invites = EnumeratorInvite::with(['event', 'creator'])->latest()->get();
+        $invites = EnumeratorInvite::with(['event', 'creator'])->withCount('responses')->latest()->get();
         $invites->each(fn (EnumeratorInvite $invite) => $invite->setAttribute('share_url', route('enumerator.invite.show', ['token' => $invite->token_encrypted])));
         $events = Event::latest('event_date')->get();
 

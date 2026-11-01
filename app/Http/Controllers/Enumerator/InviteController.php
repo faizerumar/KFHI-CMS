@@ -4,78 +4,94 @@ namespace App\Http\Controllers\Enumerator;
 
 use App\Http\Controllers\Controller;
 use App\Models\EnumeratorInvite;
-use App\Models\User;
+use App\Models\Questionnaire;
+use App\Models\QuestionnaireResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class InviteController extends Controller
 {
-    public function show(Request $request, string $token): View|RedirectResponse
+    public function show(string $token): View
     {
         $invite = $this->findInvite($token);
         abort_unless($invite, 404);
 
-        if (auth()->check()) {
-            if (auth()->user()->role === 'enumerator') {
-                $invite->event->enumerators()->syncWithoutDetaching([auth()->id() => ['invited_by' => $invite->created_by]]);
+        $questionnaire = $this->findQuestionnaire($invite);
+        abort_unless($questionnaire, 404, 'No published questionnaire for this event yet.');
 
-                return redirect()->route('enumerator.dashboard');
-            }
+        $questionnaire->load(['event', 'questions.options']);
 
-            return view('enumerator.invite', compact('invite', 'token'));
-        }
-
-        if ($request->boolean('existing')) {
-            return redirect()->route('login')->with('enumerator_invite', route('enumerator.invite.show', $token));
-        }
-
-        return view('enumerator.invite', compact('invite', 'token'));
+        return view('enumerator.form', compact('invite', 'questionnaire', 'token'));
     }
 
-    public function accept(Request $request, string $token): RedirectResponse
+    public function submit(Request $request, string $token): RedirectResponse
+    {
+        // Re-checked on every POST: expired or revoked links stop working immediately.
+        $invite = $this->findInvite($token);
+        abort_unless($invite, 404);
+
+        $questionnaire = $this->findQuestionnaire($invite);
+        abort_unless($questionnaire, 404);
+        $questionnaire->load('questions');
+
+        $rules = [
+            'enumerator_name'  => ['required', 'string', 'max:255'],
+            'enumerator_phone' => ['nullable', 'string', 'max:30'],
+        ];
+
+        foreach ($questionnaire->questions as $question) {
+            $rules['question_' . $question->id] = $question->is_required ? ['required'] : ['nullable'];
+        }
+
+        $validated = $request->validate($rules);
+
+        DB::transaction(function () use ($validated, $questionnaire, $invite) {
+            $response = QuestionnaireResponse::create([
+                'questionnaire_id'     => $questionnaire->id,
+                'child_id'             => null,
+                'submitted_by'         => null,
+                'enumerator_name'      => $validated['enumerator_name'],
+                'enumerator_phone'     => $validated['enumerator_phone'] ?? null,
+                'enumerator_invite_id' => $invite->id,
+                'submitted_at'         => now(),
+                'response_uuid'        => (string) Str::uuid(),
+            ]);
+
+            foreach ($questionnaire->questions as $question) {
+                $answer = $validated['question_' . $question->id] ?? null;
+
+                $response->answers()->create([
+                    'question_id' => $question->id,
+                    'answer_text' => is_array($answer) ? null : $answer,
+                    'answer_json' => is_array($answer) ? $answer : null,
+                ]);
+            }
+        });
+
+        // Remember the name so "Submit another" doesn't need retyping.
+       $request->session()->put('enumerator_name', $validated['enumerator_name']);
+$request->session()->put('enumerator_phone', $validated['enumerator_phone'] ?? '');
+
+return redirect()->route('enumerator.invite.thanks', $token);
+    }
+
+    public function thanks(string $token): View
     {
         $invite = $this->findInvite($token);
         abort_unless($invite, 404);
 
-        if ($request->user()) {
-            if ($request->user()->role !== 'enumerator') {
-                return back()->with('invite_account_notice', 'Log out of your current account before creating or joining an enumerator account.');
-            }
-            $invite->event->enumerators()->syncWithoutDetaching([$request->user()->id => ['invited_by' => $invite->created_by]]);
+        return view('enumerator.thanks', compact('invite', 'token'));
+    }
 
-            return redirect()->route('enumerator.dashboard');
-        }
-
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:50', 'alpha_dash', 'unique:users,username'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:10', 'confirmed'],
-        ]);
-
-        $user = DB::transaction(function () use ($validated, $invite) {
-            $user = User::create([
-                'name' => $validated['name'],
-                'username' => $validated['username'],
-                'email' => $validated['email'],
-                'password' => Hash::make($validated['password']),
-                'role' => 'enumerator',
-                'status' => 'active',
-            ]);
-
-            $invite->event->enumerators()->attach($user->id, ['invited_by' => $invite->created_by]);
-
-            return $user;
-        });
-
-        auth()->login($user);
-        $request->session()->regenerate();
-
-        return redirect()->route('enumerator.dashboard');
+    private function findQuestionnaire(EnumeratorInvite $invite): ?Questionnaire
+    {
+        return Questionnaire::where('event_id', $invite->event_id)
+            ->where('status', 'published')
+            ->oldest()
+            ->first();
     }
 
     private function findInvite(string $token): ?EnumeratorInvite

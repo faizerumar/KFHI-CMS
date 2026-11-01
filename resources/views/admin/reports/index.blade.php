@@ -15,7 +15,7 @@
         body {
             min-height: 100vh;
             background: #eef7f0;
-            color: #294432;
+            color: #29443d;
         }
 
         .layout {
@@ -123,7 +123,7 @@
         }
 
         .topbar h1 {
-            color: #215e34;
+            color: #215e4d;
             font-size: 26px;
         }
 
@@ -137,7 +137,7 @@
             display: flex;
             gap: 10px;
             margin-bottom: 25px;
-            border-bottom: 2px solid #dce9df;
+            border-bottom: 2px solid #fdfdfd;
             padding-bottom: 5px;
         }
 
@@ -147,13 +147,13 @@
             border-radius: 8px 8px 0 0;
             font-size: 14px;
             font-weight: 600;
-            color: #5c7463;
+            color: #5c746c;
             background: #e1efe4;
             transition: all 0.2s;
         }
 
         .tab-btn.active {
-            background: #25783f;
+            background: #25785c;
             color: #ffffff;
         }
 
@@ -166,11 +166,11 @@
         }
 
         .stat-card {
-            background: #f4faf5;
+            background: #ffffff;
             border-radius: 14px;
             padding: 20px;
             box-shadow: 4px 4px 14px rgba(0, 70, 30, 0.06);
-            border-left: 4px solid #2e8b49;
+            border-left: 4px solid #2e8b6e;
         }
 
         .stat-label {
@@ -181,20 +181,20 @@
         }
 
         .stat-val {
-            color: #1f5d34;
+            color: #1f5d4a;
             font-size: 26px;
             font-weight: bold;
             margin: 8px 0;
         }
 
         .stat-sub {
-            color: #8b9d90;
+            color: #8b9d98;
             font-size: 12px;
         }
 
         /* Report Cards & Panels */
         .card {
-            background: #f4faf5;
+            background: #ffffff;
             border-radius: 16px;
             padding: 25px;
             box-shadow: 5px 5px 16px rgba(0, 70, 30, 0.07);
@@ -210,14 +210,14 @@
 
         .card-header h2 {
             font-size: 18px;
-            color: #215e34;
+            color: #215e46;
         }
 
         .btn-export {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: #267a41;
+            background: #267a63;
             color: #ffffff;
             padding: 8px 14px;
             border-radius: 8px;
@@ -242,18 +242,18 @@
         }
 
         th {
-            background: #e3f0e6;
-            color: #295436;
+            background: #e3f0eb;
+            color: #295447;
             text-align: left;
             padding: 12px;
             font-weight: 600;
-            border-bottom: 2px solid #cfe0d3;
+            border-bottom: 2px solid #cfe0db;
         }
 
         td {
             padding: 12px;
-            border-bottom: 1px solid #e1eee4;
-            color: #3b5042;
+            border-bottom: 1px solid #cfe0db;
+            color: #295447;
         }
 
         tr:hover td {
@@ -289,7 +289,7 @@
         .form-group label {
             display: block;
             font-size: 12px;
-            color: #4a6752;
+            color: #4a675d;
             margin-bottom: 5px;
             font-weight: 600;
         }
@@ -297,7 +297,7 @@
         .form-control {
             width: 100%;
             padding: 8px 10px;
-            border: 1px solid #b8d4be;
+            border: 1px solid #b8d4cb;
             border-radius: 6px;
             background: #ffffff;
             font-size: 13px;
@@ -448,8 +448,8 @@
                 <div class="stat-card">
                     <div class="stat-label">Gender Ratio</div>
                     <div class="stat-val">
-                        M: {{ $genderDistribution['male'] ?? ($genderDistribution['Male'] ?? 0) }} /
-                        F: {{ $genderDistribution['female'] ?? ($genderDistribution['Female'] ?? 0) }}
+                        M - {{ $genderDistribution['male'] ?? ($genderDistribution['Male'] ?? 0) }} /
+                        F - {{ $genderDistribution['female'] ?? ($genderDistribution['Female'] ?? 0) }}
                     </div>
                     <div class="stat-sub">Recorded across all divisions</div>
                 </div>
@@ -470,7 +470,7 @@
                             <tr>
                                 <th>District</th>
                                 <th>Children Enrolled</th>
-                                <th>% Share</th>
+                               
                             </tr>
                         </thead>
                         <tbody>
@@ -478,7 +478,7 @@
                                 <tr>
                                     <td><strong>{{ $dist }}</strong></td>
                                     <td>{{ $count }}</td>
-                                    <td>{{ $totalChildren > 0 ? round(($count / $totalChildren) * 100, 1) : 0 }}%</td>
+                                    
                                 </tr>
                             @empty
                                 <tr><td colspan="3" style="text-align: center; color: #888;">No district data yet.</td></tr>

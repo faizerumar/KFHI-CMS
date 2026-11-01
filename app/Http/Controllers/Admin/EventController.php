@@ -142,18 +142,18 @@ class EventController extends Controller
                 'in:planned,ongoing,completed,cancelled',
             ],
         ]);
-
-        $event->update([
-            'event_code' => $validated['event_code'],
-            'title' => $validated['title'],
-            'description' => $validated['description'] ?? null,
-            'event_date' => $validated['event_date'],
-            'start_time' => $validated['start_time'] ?? null,
-            'end_time' => $validated['end_time'] ?? null,
-            'location' => $validated['location'] ?? null,
-            'status' => $validated['status'],
-        ]);
-
+$event->update([
+    'event_code' => $validated['event_code'],
+    'title' => $validated['title'],
+    'description' => $validated['description'] ?? null,
+    'event_date' => $validated['event_date'],
+    'start_time' => $validated['start_time'] ?? null,
+    'end_time' => $validated['end_time'] ?? null,
+    'location' => $validated['location'] ?? null,
+    'status' => $validated['status'],
+    'enable_attendance' => $request->boolean('enable_attendance'),
+    'enable_questionnaires' => $request->boolean('enable_questionnaires'),
+]);
         return redirect()
             ->route('events.show', $event)
             ->with('success', 'Event updated successfully.');

@@ -77,7 +77,9 @@
     <main class="main">
         <header class="topbar">
             <div><span class="crumb">Workspace / Overview</span><h1>Dashboard</h1></div>
-            <div class="topbar-right"><button type="button" class="theme-toggle-btn" onclick="toggleDarkMode()" aria-pressed="false" title="Switch Theme"><span class="theme-toggle-icon">&#9790;</span><span class="theme-toggle-text">Dark</span></button><span class="system-pill">Online</span><span class="user-chip" aria-label="{{ auth()->user()->name }}">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span></div>
+            <div class="topbar-right"><button type="button" class="theme-toggle-btn" onclick="toggleDarkMode()" aria-pressed="false" title="Switch Theme"><span class="theme-toggle-icon">&#9790;</span><span class="theme-toggle-text">Dark</span></button>
+           
+            <span class="user-chip" aria-label="{{ auth()->user()->name }}">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span></div>
         </header>
 
         <section class="hero">
@@ -117,6 +119,21 @@
                 </div>
             </article>
         </section>
+
+        <section class="card" style="margin-bottom:20px">
+    <div class="card-header">
+        <div><h2>Enumerator submissions</h2><p>{{ number_format($submissionCount) }} total responses collected through event links</p></div>
+        <a class="view-link" href="{{ route('admin.submissions.index') }}">View all →</a>
+    </div>
+    @forelse($recentSubmissions as $submission)
+        <div class="activity">
+            <strong>{{ $submission->enumerator_name }} · {{ $submission->questionnaire?->event?->title ?? 'Event' }}</strong>
+            <p>{{ $submission->questionnaire?->title }} · {{ $submission->submitted_at?->diffForHumans() }} · <a href="{{ route('admin.submissions.show', $submission) }}">View</a></p>
+        </div>
+    @empty
+        <div class="empty-messages"><strong>No submissions yet</strong><span>Responses from enumerator links will appear here.</span></div>
+    @endforelse
+</section>
 
         <section class="chart-grid">
             <article class="card chart-card">

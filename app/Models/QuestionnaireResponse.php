@@ -12,13 +12,21 @@ class QuestionnaireResponse extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'questionnaire_id',
-        'child_id',
-        'submitted_by',
-        'submitted_at',
-        'response_uuid',
-    ];
+   protected $fillable = [
+    'questionnaire_id',
+    'child_id',
+    'submitted_by',
+    'enumerator_name',
+    'enumerator_phone',
+    'enumerator_invite_id',
+    'submitted_at',
+    'response_uuid',
+];
+
+public function invite(): BelongsTo
+{
+    return $this->belongsTo(EnumeratorInvite::class, 'enumerator_invite_id');
+}
 
     protected function casts(): array
     {

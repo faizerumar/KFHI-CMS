@@ -98,8 +98,8 @@ th {
     padding: 6px 12px;
     border-radius: 20px;
     border: 1px solid #cce3d8;
-    background: #00a865;
-    color: #063c30;
+    background: #8abeaf;
+    color: #0e4136;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -117,7 +117,7 @@ th {
 
 .theme-toggle-btn:hover {
     background: #d5f2e5;
-    border-color: #07835e;
+    border-color: #06c683;
     transform: translateY(-1px);
 }
 
@@ -133,7 +133,7 @@ html.dark-mode,
 html[data-theme="dark"],
 body.dark-mode,
 body[data-theme="dark"] {
-    --forest: #021a14;
+    --forest: #095739;
     --forest-hover: #063c25;
     --green: #095739;
     --green-hover: #075b42;
@@ -143,7 +143,7 @@ body[data-theme="dark"] {
     --line: #082920;
     --canvas: #000000;
     --white: #050d0a;
-    background-color: #002b22 !important;
+    background-color: #095739 !important;
     color: #36c97f !important;
 }
 
@@ -156,10 +156,9 @@ html[data-theme="dark"] body {
 /* Dark mode theme switcher button styling */
 html.dark-mode .theme-toggle-btn,
 html[data-theme="dark"] .theme-toggle-btn {
-    background: #041a13 !important;
+    background: #0b3d2f !important;
     border-color: #084d38 !important;
-    color: #5bebbe !important;
-    box-shadow: 0 0 10px rgba(7, 131, 94, 0.2);
+    color: #b7e8d0 !important;
 }
 
 html.dark-mode .theme-toggle-btn:hover,
@@ -206,8 +205,7 @@ html.dark-mode .card-header,
 html[data-theme="dark"] .card-header {
     background: #202825 !important;
     border-color: #082920 !important;
-    color: #00ffae !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7) !important;
+    color: #b9d8ce !important;
 }
 
 /* Sidebar in dark mode */
@@ -266,7 +264,7 @@ html.dark-mode .bar-count,
 html[data-theme="dark"] .bar-count,
 html.dark-mode .card-header p,
 html[data-theme="dark"] .card-header p {
-    color: #8edcab !important;
+    color: #b7e8d0 !important;
 }
 
 /* Stat numbers and highlighted figures */
@@ -276,7 +274,7 @@ html.dark-mode .stat-value,
 html[data-theme="dark"] .stat-value,
 html.dark-mode .stat-val,
 html[data-theme="dark"] .stat-val {
-    color: #42f0b7 !important;
+    color: #0a684f !important;
 }
 
 /* Topbar in dark mode */
@@ -318,7 +316,6 @@ html[data-theme="dark"] select:focus,
 html.dark-mode textarea:focus,
 html[data-theme="dark"] textarea:focus {
     border-color: #36c99a !important;
-    box-shadow: 0 0 0 3px rgba(54, 201, 154, 0.15) !important;
     outline: none !important;
 }
 
@@ -379,25 +376,25 @@ html[data-theme="dark"] .cancel-btn:hover {
 /* Tone icons & tags */
 html.dark-mode .tone-green,
 html[data-theme="dark"] .tone-green {
-    background: #052b1f !important;
+    background: #0b3a2b !important;
     color: #36c99a !important;
 }
 
 html.dark-mode .tone-gold,
 html[data-theme="dark"] .tone-gold {
-    background: #241c03 !important;
+    background: #0b3a2b  !important;
     color: #e5b338 !important;
 }
 
 html.dark-mode .tone-blue,
 html[data-theme="dark"] .tone-blue {
-    background: #041c2b !important;
+    background: #0b3a2b !important;
     color: #38b3f6 !important;
 }
 
 html.dark-mode .tone-purple,
 html[data-theme="dark"] .tone-purple {
-    background: #1c082b !important;
+    background: #0b3a2b !important;
     color: #b56ff6 !important;
 }
 
@@ -413,7 +410,7 @@ html[data-theme="dark"] .count-tag {
 /* Notice & empty states */
 html.dark-mode .notice,
 html[data-theme="dark"] .notice {
-    background: #1a1603 !important;
+    background: #1a211e !important;
     color: #e5b338 !important;
     border-left-color: #c9931b !important;
 }
@@ -459,7 +456,6 @@ html[data-theme="dark"] .tab-btn.active {
 html.dark-mode .card-header,
 html[data-theme="dark"] .card-header {
     background: transparent !important;
-    box-shadow: none !important;
     border-color: transparent !important;
 }
 
@@ -486,7 +482,6 @@ html.dark-mode .quick-action,
 html[data-theme="dark"] .quick-action {
     background: #1a211e !important;
     border: 1px solid #2a3a33 !important;
-    box-shadow: none !important;
 }
 html.dark-mode .quick-action:hover,
 html[data-theme="dark"] .quick-action:hover {
@@ -527,7 +522,6 @@ html.dark-mode .user-card,
 html[data-theme="dark"] .user-card {
     background: #151c19 !important;
     border: 1px solid #2a3a33 !important;
-    box-shadow: none !important;
 }
 html.dark-mode .user-card:hover,
 html[data-theme="dark"] .user-card:hover {
@@ -559,7 +553,7 @@ html.dark-mode .action-btn.delete-btn:hover,
 html[data-theme="dark"] .action-btn.delete-btn:hover { background: #4d1b18 !important; }
 
 html.dark-mode .profile-placeholder,
-html[data-theme="dark"] .profile-placeholder { background: #0b3a2b !important; border-color: #146348 !important; color: #5ff0bd !important; }
+html[data-theme="dark"] .profile-placeholder { background: #0b3a2b !important; border-color: #0fe42c !important; color: #5ff0bd !important; }
 html.dark-mode .profile-image,
 html[data-theme="dark"] .profile-image { background: #ffffff !important; border-color: #146348 !important; }
 
@@ -569,3 +563,235 @@ html.dark-mode .empty strong,
 html[data-theme="dark"] .empty strong { color: #fff !important; }
 html.dark-mode .list-toolbar p,
 html[data-theme="dark"] .list-toolbar p { color: #b7e8d0 !important; }
+
+/* ========================================================
+   DARK MODE: Edit User page (form-card, info box, profile upload)
+   ======================================================== */
+html.dark-mode .form-card,
+html[data-theme="dark"] .form-card {
+    background: #202825 !important;
+    border: 1px solid #2a3a33 !important;
+}
+
+html.dark-mode .eu-card-header,
+html[data-theme="dark"] .eu-card-header {
+    background: transparent !important;
+    border-color: #2a3a33 !important;
+}
+
+html.dark-mode .THE-INFO-BOX-CLASS,
+html[data-theme="dark"] .THE-INFO-BOX-CLASS {
+    background: #0b3a2b !important;
+    border-color: #146348 !important;
+}
+
+html.dark-mode .THE-PROFILE-BOX-CLASS,
+html[data-theme="dark"] .THE-PROFILE-BOX-CLASS {
+    background: #1a211e !important;
+    border-color: #2a3a33 !important;
+}
+
+
+
+
+/* ========================================================
+   LIGHT MODE FIXES (RESTORING ORIGINAL LOOK)
+   ======================================================== */
+
+/* Restore the original light grey body background and dark text */
+html:not(.dark-mode) body,
+html:not([data-theme="dark"]) body {
+    background-color: #f7f9fc !important; 
+    color: #142336 !important;
+}
+
+/* Restore original white background for the hero banner (using original gradient) */
+html:not(.dark-mode) .hero,
+html:not([data-theme="dark"]) .hero {
+    background: linear-gradient(110deg, #07533f 0%, #08725a 68%, #168875 100%) !important;
+    color: #fff !important;
+}
+
+/* Restore original white backgrounds for cards */
+html:not(.dark-mode) .card,
+html:not([data-theme="dark"]) .card,
+html:not(.dark-mode) .stat-card,
+html:not([data-theme="dark"]) .stat-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e3e9ee !important;
+}
+
+/* Restore original text colors in light mode */
+html:not(.dark-mode) .stat-number,
+html:not([data-theme="dark"]) .stat-number {
+    color: #111d2d !important;
+}
+html:not(.dark-mode) .stat-label,
+html:not([data-theme="dark"]) .stat-label {
+    color: #718096 !important;
+}
+html:not(.dark-mode) .card-header h2,
+html:not([data-theme="dark"]) .card-header h2 {
+    color: #142336 !important;
+}
+
+/* ========================================================
+   DARK MODE FIXES: DASHBOARD SPECIFIC
+   ======================================================== */
+
+/* 1. Dark Mode Body and Main Layout */
+html.dark-mode body,
+html[data-theme="dark"] body,
+html.dark-mode .main,
+html[data-theme="dark"] .main,
+html.dark-mode .layout,
+html[data-theme="dark"] .layout {
+    background-color: #1a201e!important;
+    color: #b7e8d0 !important;
+}
+
+/* 2. Dark Mode Hero Banner */
+
+/* 3. Dark Mode Cards & Stats */
+html.dark-mode .card,
+html[data-theme="dark"] .card,
+html.dark-mode .stat-card,
+html[data-theme="dark"] .stat-card {
+    background-color: #202825 !important;
+    border: 1px solid #2a3a33 !important;
+}
+html.dark-mode .stat-number,
+html[data-theme="dark"] .stat-number {
+    color: #00a36a !important;
+}
+html.dark-mode .stat-tag,
+html[data-theme="dark"] .stat-tag {
+    background: #0b3a2b !important;
+    color: #8edcab !important;
+}
+
+/* 4. Dark Mode Card Headers & Text */
+html.dark-mode .card-header,
+html[data-theme="dark"] .card-header {
+    background: transparent !important;
+    border-bottom: 1px solid #2a3a33 !important;
+}
+html.dark-mode .card-header h2,
+html[data-theme="dark"] .card-header h2 {
+    color: #b7e8d0 !important;
+}
+html.dark-mode .card-header p,
+html[data-theme="dark"] .card-header p {
+    color: #8edcab !important;
+}
+
+/* 5. Dark Mode Quick Actions */
+html.dark-mode .quick-action,
+html[data-theme="dark"] .quick-action {
+    background: #1a211e !important;
+    border: 1px solid #2a3a33 !important;
+}
+html.dark-mode .quick-action strong,
+html[data-theme="dark"] .quick-action strong {
+    color: #36c99a !important;
+}
+html.dark-mode .quick-action small,
+html[data-theme="dark"] .quick-action small {
+    color: #b7e8d0 !important;
+}
+html.dark-mode .quick-icon,
+html[data-theme="dark"] .quick-icon {
+    background: #0b3a2b !important;
+    color: #36c99a !important;
+}
+
+/* 6. Dark Mode Tables, Lists & Enumerator Rows */
+html.dark-mode .activity,
+html[data-theme="dark"] .activity {
+    border-bottom: 1px solid #2a3a33 !important;
+}
+html.dark-mode .activity strong,
+html[data-theme="dark"] .activity strong {
+    color: #ffffff !important;
+}
+html.dark-mode .activity p,
+html[data-theme="dark"] .activity p {
+    color: #b7e8d0 !important;
+}
+
+/* 7. Dark Mode Charts */
+html.dark-mode .donut:after,
+html[data-theme="dark"] .donut:after {
+    background: #202825 !important;
+}
+html.dark-mode .bar-chart,
+html[data-theme="dark"] .bar-chart {
+    border-bottom: 1px solid #2a3a33 !important;
+    background-image: repeating-linear-gradient(to top, #2a3a33 0, #2a3a33 1px, transparent 1px, transparent 25%) !important;
+}
+html.dark-mode .bar-count,
+html[data-theme="dark"] .bar-count,
+html.dark-mode .bar-label,
+html[data-theme="dark"] .bar-label {
+    color: #8edcab !important;
+}
+
+html.dark-mode .user-detail-card ,
+html[data-theme="dark"] .user-detail-card {
+    color: #b9d8ce !important;
+    background: #202825;
+}
+
+html.dark-mode .user-detail dd ,
+html[data-theme="dark"] .user-detail dd {
+    color: #b9d8ce !important;
+}
+
+html.dark-mode .eu-profile-box  ,.eu-info-box ,
+html[data-theme="dark"] .eu-profile-box  , .eu-info-box {
+    color: #b9d8ce !important;
+    background: #202825;
+}
+
+html.dark-mode .children-page .table-heading ,
+html[data-theme="dark"] .children-page .table-heading {
+    color: #b9d8ce !important;
+    background: #28322e;
+
+}
+
+html.dark-mode .invite-panel ,.filter-card, .filter-form ,
+html[data-theme="dark"] .invite-panel ,.filter-card, .filter-form  {
+    color: #b9d8ce !important;
+    background: #28322e;
+}
+
+html.dark-mode .sub-card,
+html[data-theme="dark"] .sub-card {
+    color: #b9d8ce !important;
+    background: #28322e;
+
+}
+
+html.dark-mode .login-content, html[data-theme="dark"] .login-content {
+    background-color: #28322e !important;
+    color: #b9d8ce !important;
+}
+
+html.dark-mode .login-container, html[data-theme="dark"] .login-container {
+    border-color: #05261c;
+}
+
+html.dark-mode .login-card, html[data-theme="dark"] .login-card {
+    border-color: #05261c;
+}
+
+html.dark-mode .ac-card, 
+html[data-theme="dark"] .ac-card {
+    background-color: #05261c;
+}
+
+html.dark-mode .details-card, 
+html[data-theme="dark"] .details-card {
+    background-color: #05261c;
+}

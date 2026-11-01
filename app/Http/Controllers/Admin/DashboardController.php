@@ -8,6 +8,7 @@ use App\Models\Child;
 use App\Models\Event;
 use App\Models\FollowUp;
 use App\Models\User;
+use App\Models\QuestionnaireResponse;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -65,6 +66,13 @@ class DashboardController extends Controller
             return ['label' => $monthStart->format('M'), 'count' => $count];
         });
 
+        $submissionCount = QuestionnaireResponse::whereNotNull('enumerator_invite_id')->count();
+$recentSubmissions = QuestionnaireResponse::with('questionnaire.event')
+    ->whereNotNull('enumerator_invite_id')
+    ->latest('submitted_at')
+    ->take(5)
+    ->get();
+
         return view('admin.dashboard', compact(
             'totalChildren',
             'totalUsers',
@@ -77,7 +85,7 @@ class DashboardController extends Controller
             'highPriorityFollowUps',
             'activeChildrenCount',
             'completedFollowUps',
-            'monthlyAttendance'
+            'monthlyAttendance','submissionCount', 'recentSubmissions'
         ));
     }
 }

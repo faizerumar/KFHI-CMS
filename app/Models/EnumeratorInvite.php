@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EnumeratorInvite extends Model
 {
@@ -25,4 +26,11 @@ class EnumeratorInvite extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function responses(): HasMany
+    {
+        return $this->hasMany(QuestionnaireResponse::class, 'enumerator_invite_id');
+    }
+
+
 }

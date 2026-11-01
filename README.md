@@ -46,26 +46,13 @@ npm run dev
 
 ### Create the first administrator
 
-The project does not provide a ready-to-use administrator login. After setup, create an account with the `admin` role using Tinker:
+The project does not use a default administrator login. After setup, create an active administrator account with:
 
 ```sh
-php artisan tinker
+php artisan app:create-admin
 ```
 
-Then run this in the Tinker prompt, replacing the example password with a strong password:
-
-```php
-App\Models\User::create([
-    'name' => 'System Administrator',
-    'username' => 'admin',
-    'email' => 'admin@example.com',
-    'password' => 'replace-with-a-strong-password',
-    'role' => 'admin',
-    'status' => 'active',
-]);
-```
-
-The model hashes the password when it is saved. Keep real account credentials out of source control.
+Follow the prompts to provide a name, username, email, and password. Password input is hidden, must be at least 12 characters, and is hashed by the user model. The command rejects duplicate usernames and email addresses. Keep real account credentials out of source control.
 
 ### Database configuration
 

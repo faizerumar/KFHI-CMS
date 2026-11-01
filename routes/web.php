@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\EnumeratorInviteController;
 use App\Http\Controllers\Enumerator\DashboardController as EnumeratorDashboardController;
 use App\Http\Controllers\Enumerator\InviteController;
 use App\Http\Controllers\Enumerator\EventController as EnumeratorEventController;
+use App\Http\Controllers\Admin\SubmissionController;
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -52,8 +53,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 Route::get('/enumerator/invite/{token}', [InviteController::class, 'show'])->name('enumerator.invite.show');
-Route::post('/enumerator/invite/{token}', [InviteController::class, 'accept'])->name('enumerator.invite.accept');
-
+Route::post('/enumerator/invite/{token}', [InviteController::class, 'submit'])
+    ->middleware('throttle:20,1')->name('enumerator.invite.submit');
+Route::get('/enumerator/invite/{token}/thanks', [InviteController::class, 'thanks'])->name('enumerator.invite.thanks');
 
 /*
 |--------------------------------------------------------------------------
@@ -73,6 +75,10 @@ Route::middleware('auth')->group(function () {
         ->name('field_officer.dashboard');
     Route::patch('/field-officer/follow-ups/{followUp}', [FieldOfficerDashboardController::class, 'updateFollowUp'])
         ->name('field_officer.follow-ups.update');
+
+    Route::get('/admin/submissions', [SubmissionController::class, 'index'])->name('admin.submissions.index');
+Route::get('/admin/submissions/{submission}', [SubmissionController::class, 'show'])->name('admin.submissions.show');
+Route::delete('/admin/submissions/{submission}', [SubmissionController::class, 'destroy'])->name('admin.submissions.destroy');
 
     /*
     |--------------------------------------------------------------------------

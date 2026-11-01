@@ -373,12 +373,7 @@
 @section('content')
 <div class="edit-user-page">
 
-    <div class="eu-page-actions">
-        <a href="{{ route('users.index') }}" class="eu-back-link">
-            <span aria-hidden="true">&larr;</span>
-            Back to User Management
-        </a>
-    </div>
+    
 
     <div class="form-card">
 

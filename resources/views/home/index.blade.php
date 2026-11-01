@@ -75,7 +75,7 @@
 
         /* Hero */
 
-        .hero {
+        .hero1 {
             min-height: calc(100vh - 91px);
             display: flex;
             align-items: center;
@@ -83,30 +83,30 @@
             padding: 60px 7%;
         }
 
-        .hero-content {
+        .hero1-content {
             max-width: 900px;
             text-align: center;
         }
 
-        .hero-logo {
+        .hero1-logo {
             width: 300px;
             height: 300px;
             object-fit: contain;
             margin-bottom: 1px;
         }
 
-        .hero h1 {
+        .hero1 h1 {
             font-size: 48px;
             color: #216b38;
             margin-bottom: 10px;
             line-height: 1.15;
         }
 
-        .hero h1 span {
+        .hero1 h1 span {
             color: #3f8f4d;
         }
 
-        .hero p {
+        .hero1 p {
             max-width: 700px;
             margin: 0 auto 30px;
             color: #65766b;
@@ -114,7 +114,7 @@
             line-height: 1.7;
         }
 
-        .hero-buttons {
+        .hero1-buttons {
             display: flex;
             justify-content: center;
             gap: 15px;
@@ -156,11 +156,11 @@
 
         /* Information Cards */
 
-        .features {
+        .features1 {
             padding: 20px 7% 70px;
         }
 
-        .feature-grid {
+        .features1-grid {
             max-width: 1100px;
             margin: auto;
             display: grid;
@@ -168,7 +168,7 @@
             gap: 25px;
         }
 
-        .feature-card {
+        .features1-card {
             background: #f4faf5;
             padding: 30px 25px;
             text-align: center;
@@ -178,7 +178,7 @@
                 -8px -8px 20px rgba(255, 255, 255, 0.9);
         }
 
-        .feature-icon {
+        .features1-icon {
             width: 55px;
             height: 55px;
             margin: 0 auto 18px;
@@ -191,16 +191,31 @@
             font-size: 24px;
         }
 
-        .feature-card h3 {
-            color: #2b5f39;
+        .features1-card h3 {
+            color: #2b5f39 !important;
             margin-bottom: 10px;
             font-size: 18px;
         }
 
-        .feature-card p {
+        .features1-card p {
             color: #718077;
             font-size: 13px;
             line-height: 1.6;
+        }
+        html.dark-mode .navbar, 
+        html[data-theme="dark"] .navbar  {
+            background: #0b3a2b ;
+        }
+
+         html.dark-mode  .features1,
+        html[data-theme="dark"]  .features1{
+            color: #142922 !important;
+            background: #0b3a2b ;
+        }
+
+        html.dark-mode .footer,
+        html[data-theme="dark"] .footer{
+            background: #1a201e !important;
         }
 
         /* Footer */
@@ -209,17 +224,18 @@
             text-align: center;
             padding: 25px;
             color: #7c8b81;
+            background: #fefffe !important;
             font-size: 12px;
         }
 
         /* Responsive */
 
         @media (max-width: 800px) {
-            .hero h1 {
+            .hero1 h1 {
                 font-size: 38px;
             }
 
-            .feature-grid {
+            .features1-grid {
                 grid-template-columns: 1fr;
                 max-width: 500px;
             }
@@ -234,19 +250,19 @@
                 display: none;
             }
 
-            .hero {
+            .hero1 {
                 padding: 45px 5%;
             }
 
-            .hero h1 {
+            .hero1 h1 {
                 font-size: 32px;
             }
 
-            .hero p {
+            .hero1 p {
                 font-size: 15px;
             }
 
-            .hero-logo {
+            .hero1-logo {
                 width: 500px;
                 height: 500px;
             }
@@ -270,7 +286,7 @@
 
         .navbar {
             padding: 14px max(7%, calc((100% - 1200px) / 2));
-            background: rgba(255, 255, 255, .94);
+            background: rgba(255, 255, 255, 0.94);
             box-shadow: 0 1px 0 var(--line);
         }
 
@@ -294,7 +310,7 @@
         .login-btn,
         .primary-btn {
             background: var(--green);
-            box-shadow: 0 8px 18px rgba(7, 131, 94, .18);
+            box-shadow: 0 8px 18px rgba(7, 131, 94, 0.18);
         }
 
         .login-btn:hover,
@@ -302,16 +318,16 @@
             background: var(--forest-2);
         }
 
-        .hero {
+        .hero1 {
             min-height: 0;
             padding: 38px 7% 52px;
         }
 
-        .hero-content {
+        .hero1-content {
             position: relative;
             display: grid;
-            width: min(1200px, 100%);
-            max-width: 1200px;
+            width: min(1600px, 100%);
+            max-width: 1600px;
             min-height: 410px;
             grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
             align-items: center;
@@ -322,10 +338,11 @@
             background: linear-gradient(112deg, #063c30 0%, #075b46 60%, #0a8061 100%);
             text-align: left;
             box-shadow: 0 20px 45px rgba(6, 60, 48, .16);
+           
         }
 
-        .hero-content::before,
-        .hero-content::after {
+        .hero1-content::before,
+        .hero1-content::after {
             position: absolute;
             border: 1px solid rgba(255, 255, 255, .09);
             border-radius: 50%;
@@ -333,26 +350,26 @@
             pointer-events: none;
         }
 
-        .hero-content::before {
+        .hero1-content::before {
             top: -210px;
             right: -105px;
             width: 470px;
             height: 470px;
         }
 
-        .hero-content::after {
+        .hero1-content::after {
             right: 20px;
             bottom: -310px;
             width: 500px;
             height: 500px;
         }
 
-        .hero-copy {
+        .hero1-copy {
             position: relative;
             z-index: 2;
         }
 
-        .hero-eyebrow {
+        .hero1-eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -368,12 +385,12 @@
             text-transform: uppercase;
         }
 
-        .hero-eyebrow svg {
+        .hero1-eyebrow svg {
             width: 15px;
             height: 15px;
         }
 
-        .hero h1 {
+        .hero1 h1 {
             max-width: 620px;
             margin-bottom: 17px;
             color: #fff;
@@ -382,13 +399,13 @@
             line-height: 1.08;
         }
 
-        .hero h1 span {
+        .hero1 h1 span {
             display: block;
             margin-top: 7px;
             color: #8be0bd;
         }
 
-        .hero p {
+        .hero1 p {
             max-width: 510px;
             margin: 0 0 27px;
             color: #d2ece3;
@@ -396,7 +413,7 @@
             line-height: 1.75;
         }
 
-        .hero-buttons {
+        .hero1-buttons {
             justify-content: flex-start;
             gap: 12px;
         }
@@ -439,7 +456,7 @@
             background: rgba(255, 255, 255, .15);
         }
 
-        .hero-art {
+        .hero1-art {
             position: relative;
             z-index: 1;
             display: grid;
@@ -447,7 +464,7 @@
             place-items: center;
         }
 
-        .hero-logo {
+        .hero1-logo {
             position: relative;
             z-index: 1;
             width: min(250px, 70%);
@@ -524,16 +541,16 @@
             animation-delay: -1.6s;
         }
 
-        .features {
+        .features1 {
             padding: 10px 7% 58px;
         }
 
-        .features-heading {
+        .features1-heading {
             margin: 0 auto 23px;
             text-align: center;
         }
 
-        .features-heading span {
+        .features1-heading span {
             color: var(--green);
             font-size: 10px;
             font-weight: 700;
@@ -541,19 +558,19 @@
             text-transform: uppercase;
         }
 
-        .features-heading h2 {
+        .features1-heading h2 {
             margin-top: 7px;
             color: var(--ink);
             font-size: clamp(22px, 3vw, 28px);
             letter-spacing: -.03em;
         }
 
-        .feature-grid {
+        .features1-grid {
             max-width: 1200px;
             gap: 16px;
         }
 
-        .feature-card {
+        .features1-card {
             padding: 27px 25px;
             border: 1px solid var(--line);
             border-radius: 16px;
@@ -562,13 +579,13 @@
             transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
         }
 
-        .feature-card:hover {
+        .features1-card:hover {
             transform: translateY(-4px);
             border-color: #b8dfcf;
             box-shadow: 0 14px 28px rgba(20, 35, 54, .08);
         }
 
-        .feature-icon {
+        .features1-icon {
             width: 48px;
             height: 48px;
             margin-bottom: 19px;
@@ -577,18 +594,18 @@
             color: #087a56;
         }
 
-        .feature-icon svg {
+        .features1-icon svg {
             width: 23px;
             height: 23px;
             stroke: currentColor;
         }
 
-        .feature-card h3 {
+        .features1-card h3 {
             color: #243448;
             font-size: 15px;
         }
 
-        .feature-card p {
+        .features1-card p {
             color: var(--muted);
             font-size: 12px;
         }
@@ -624,37 +641,37 @@
         }
 
         @media (max-width: 800px) {
-            .hero {
+            .hero1 {
                 padding-top: 28px;
                 padding-bottom: 38px;
             }
 
-            .hero-content {
+            .hero1-content {
                 min-height: 0;
                 grid-template-columns: 1fr;
                 gap: 4px;
                 padding: 42px clamp(24px, 7vw, 55px) 25px;
             }
 
-            .hero-copy {
+            .hero1-copy {
                 text-align: center;
             }
 
-            .hero h1,
-            .hero p {
+            .hero1 h1,
+            .hero1 p {
                 margin-right: auto;
                 margin-left: auto;
             }
 
-            .hero-buttons {
+            .hero1-buttons {
                 justify-content: center;
             }
 
-            .hero-art {
+            .hero1-art {
                 min-height: 230px;
             }
 
-            .hero-logo {
+            .hero1-logo {
                 width: 190px;
                 height: 190px;
             }
@@ -681,8 +698,8 @@
             }
 
             .brand img {
-                width: 36px;
-                height: 36px;
+                width: 80px;
+                height: 80px;
             }
 
             .brand-text h2 {
@@ -698,24 +715,24 @@
                 padding: 10px 16px;
             }
 
-            .hero {
+            .hero1 {
                 padding: 20px 4% 30px;
             }
 
-            .hero-content {
+            .hero1-content {
                 padding: 34px 20px 20px;
                 border-radius: 21px;
             }
 
-            .hero h1 {
+            .hero1 h1 {
                 font-size: 34px;
             }
 
-            .hero p {
+            .hero1 p {
                 font-size: 13px;
             }
 
-            .hero-buttons {
+            .hero1-buttons {
                 gap: 9px;
             }
 
@@ -725,11 +742,11 @@
                 font-size: 12px;
             }
 
-            .hero-art {
+            .hero1-art {
                 min-height: 205px;
             }
 
-            .hero-logo {
+            .hero1-logo {
                 width: 165px;
                 height: 165px;
             }
@@ -752,12 +769,12 @@
                 left: 9%;
             }
 
-            .features {
+            .features1 {
                 padding-right: 5%;
                 padding-left: 5%;
             }
 
-            .feature-grid {
+            .features1-grid {
                 gap: 12px;
             }
         }
@@ -772,6 +789,50 @@
                 transition-duration: .01ms !important;
             }
         }
+
+ html.dark-mode .hero1,
+html[data-theme="dark"] .hero1 {
+    background: linear-gradient(110deg, #05261c 100%) !important;
+    
+}
+html.dark-mode .hero1 h2,
+html[data-theme="dark"] .hero1 h2 {
+    color: #b9d8ce !important;
+}
+html.dark-mode .hero1-date,
+html[data-theme="dark"] .hero1-date {
+    background: #0b3a2b !important;
+    border-color: #2a3a33 !important;
+    color: #36c99a !important;
+}
+
+html.dark-mode .features1, 
+html[data-theme="dark"] .features1{
+    background-color: #05261c !important;
+}
+
+html.dark-mode .features1-card h3, 
+html[data-theme="dark"] .features1-card h3{
+    color: #05261c !important;
+}
+
+html.dark-mode .features1-card p, 
+html[data-theme="dark"] .features1-card p{
+    color: #05261c !important;
+}
+
+html.dark-mode .hero1-buttons .primary-btn,  
+html[data-theme="dark"] .hero1-buttons .primary-btn,  .login-btn{
+    background-color: #05261c !important;
+}
+
+html.dark-mode  .login-btn,
+html[data-theme="dark"].login-btn{
+    background-color: #05261c !important;
+}
+
+
+
     </style>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
@@ -806,12 +867,12 @@
 
     <!-- Hero Section -->
 
-    <section class="hero">
+    <section class="hero1">
 
-        <div class="hero-content">
+        <div class="hero1-content">
 
-            <div class="hero-copy">
-                <div class="hero-eyebrow">
+            <div class="hero1-copy">
+                <div class="hero1-eyebrow">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.2 7.5-9.8V6L12 3Z"/>
                         <path d="m9 12 2 2 4-4"/>
@@ -830,7 +891,7 @@
                     follow-up activities efficiently and securely.
                 </p>
 
-                <div class="hero-buttons">
+                <div class="hero1-buttons">
                     <a href="{{ route('login') }}" class="primary-btn">
                         Login to System
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -842,12 +903,12 @@
                 </div>
             </div>
 
-            <div class="hero-art" aria-hidden="true">
+            <div class="hero1-art" aria-hidden="true">
                 <div class="orbit"></div>
                 <img
                     src="{{ asset('images/logo.png') }}"
                     alt=""
-                    class="hero-logo"
+                    class="hero1-logo"
                 >
                 <div class="float-icon float-icon--top">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -871,18 +932,18 @@
 
     <!-- Features -->
 
-    <section class="features" id="features">
+    <section class="features1" id="features1">
 
-        <div class="features-heading">
+        <div class="features1-heading">
             <span>Built for better care</span>
             <h2>Everything in one place</h2>
         </div>
 
-        <div class="feature-grid">
+        <div class="features1-grid">
 
-            <div class="feature-card">
+            <div class="features1-card">
 
-                <div class="feature-icon">
+                <div class="features1-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="3" width="7" height="7" rx="1"/>
                         <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -904,9 +965,9 @@
             </div>
 
 
-            <div class="feature-card">
+            <div class="features1-card">
 
-                <div class="feature-icon">
+                <div class="features1-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="16" rx="2"/>
                         <path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/>
@@ -925,9 +986,9 @@
             </div>
 
 
-            <div class="feature-card">
+            <div class="features1-card">
 
-                <div class="feature-icon">
+                <div class="features1-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="9" cy="8" r="3.5"/>
                         <path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M19 8v6M16 11h6"/>
@@ -952,7 +1013,7 @@
 
     <!-- Footer -->
 
-    <footer>
+    <footer class="footer">
         © {{ date('Y') }} KFHI Child Management System.
         All rights reserved.
     </footer>
