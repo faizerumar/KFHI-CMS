@@ -26,6 +26,8 @@ use App\Http\Controllers\Enumerator\DashboardController as EnumeratorDashboardCo
 use App\Http\Controllers\Enumerator\InviteController;
 use App\Http\Controllers\Enumerator\EventController as EnumeratorEventController;
 use App\Http\Controllers\Admin\SubmissionController;
+use App\Http\Controllers\Admin\QuestionnaireTemplateController;
+
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -70,15 +72,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/enumerator/events/{event}/attendance', [EnumeratorEventController::class, 'attendance'])->name('enumerator.events.attendance');
     Route::post('/enumerator/events/{event}/attendance/scan', [EnumeratorEventController::class, 'scan'])->name('enumerator.events.attendance.scan');
     Route::post('/enumerator/events/{event}/attendance/manual', [EnumeratorEventController::class, 'manualAttendance'])->name('enumerator.events.attendance.manual');
-
+Route::post('/admin/events/{event}/questionnaires/with-template', [QuestionnaireTemplateController::class, 'store'])
+    ->name('events.questionnaires.with-template');
     Route::get('/field-officer/dashboard', [FieldOfficerDashboardController::class, 'index'])
         ->name('field_officer.dashboard');
     Route::patch('/field-officer/follow-ups/{followUp}', [FieldOfficerDashboardController::class, 'updateFollowUp'])
         ->name('field_officer.follow-ups.update');
 
+Route::get('/admin/submissions/export', [SubmissionController::class, 'export'])->name('admin.submissions.export');
     Route::get('/admin/submissions', [SubmissionController::class, 'index'])->name('admin.submissions.index');
 Route::get('/admin/submissions/{submission}', [SubmissionController::class, 'show'])->name('admin.submissions.show');
 Route::delete('/admin/submissions/{submission}', [SubmissionController::class, 'destroy'])->name('admin.submissions.destroy');
+Route::get('/admin/submissions/{submission}/export', [SubmissionController::class, 'exportOne'])->name('admin.submissions.export-one');
+
 
     /*
     |--------------------------------------------------------------------------

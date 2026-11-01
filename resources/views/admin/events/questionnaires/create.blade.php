@@ -210,7 +210,7 @@
 
         <form
             method="POST"
-            action="{{ route('events.questionnaires.store', $event) }}"
+            action="{{ route('events.questionnaires.with-template', $event) }}"
         >
 
             @csrf
@@ -248,6 +248,22 @@
 
             </div>
 
+            <div class="form-group">
+    <label for="template">Start from</label>
+    <select id="template" name="template" style="width:100%;border:1px solid #dce8df;border-radius:10px;padding:13px 14px;font-size:15px;background:#fbfdfb">
+        <option value="">Blank questionnaire</option>
+        <option value="kfhi_child_information" @selected(old('template') === 'kfhi_child_information')>KFHI Child Information Form (76 questions)</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="status">Status</label>
+    <select id="status" name="status" style="width:100%;border:1px solid #dce8df;border-radius:10px;padding:13px 14px;font-size:15px;background:#fbfdfb">
+        <option value="draft" @selected(old('status', 'draft') === 'draft')>Draft</option>
+        <option value="published" @selected(old('status') === 'published')>Published (enumerators can use it now)</option>
+    </select>
+</div>
+
             <div class="actions">
 
                 <a
@@ -271,6 +287,13 @@
     </div>
 
 </div>
+
+<script>
+    document.getElementById('template').addEventListener('change', function () {
+        const title = document.getElementById('title');
+        if (this.value && !title.value) title.value = 'Child Information Form';
+    });
+</script>
 
 </body>
 </html>

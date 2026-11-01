@@ -33,6 +33,7 @@
         </select>
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search enumerator name">
         <button class="btn btn-primary" type="submit">Filter</button>
+        <a class="btn btn-secondary" href="{{ route('admin.submissions.export', request()->query()) }}">Export to Excel (CSV)</a>
     </form>
 
     <div style="overflow-x:auto">
