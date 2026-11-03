@@ -69,6 +69,6 @@
     </table>
     </div>
 
-    <div style="margin-top:16px">{{ $submissions->links() }}</div>
+    <div style="margin-top:16px">@include('partials.pagination', ['paginator' => $submissions])</div>
 </div>
 @endsection

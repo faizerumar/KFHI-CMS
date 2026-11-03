@@ -4,6 +4,9 @@ use App\Http\Controllers\Admin\GuardianController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Admin\EventAttendanceExportController;
+use App\Http\Controllers\Admin\QRBulkController;
+use App\Http\Controllers\Admin\ChildImportController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ChildController;
 use App\Http\Controllers\QRCodeController;
@@ -85,6 +88,10 @@ Route::get('/admin/submissions/{submission}', [SubmissionController::class, 'sho
 Route::delete('/admin/submissions/{submission}', [SubmissionController::class, 'destroy'])->name('admin.submissions.destroy');
 Route::get('/admin/submissions/{submission}/export', [SubmissionController::class, 'exportOne'])->name('admin.submissions.export-one');
 
+Route::get('/admin/qr-codes/bulk', [QRBulkController::class, 'index'])->name('qr.bulk');
+Route::post('/admin/qr-codes/bulk/run', [QRBulkController::class, 'run'])->name('qr.bulk.run');
+Route::get('/admin/qr-codes/cards', [QRBulkController::class, 'cards'])->name('qr.cards');
+
 
     /*
     |--------------------------------------------------------------------------
@@ -126,12 +133,19 @@ Route::get('/admin/submissions/{submission}/export', [SubmissionController::clas
     Route::delete('/admin/enumerator-invites/{invite}', [EnumeratorInviteController::class, 'destroy'])->name('admin.enumerator-invites.destroy');
 
 
+
+    Route::get('/admin/children/import', [ChildImportController::class, 'create'])->name('children.import');
+Route::get('/admin/children/import/template', [ChildImportController::class, 'template'])->name('children.import.template');
+Route::post('/admin/children/import', [ChildImportController::class, 'upload'])->name('children.import.upload');
+Route::get('/admin/children/import/{token}', [ChildImportController::class, 'preview'])->name('children.import.preview');
+Route::get('/admin/children/import/{token}/errors', [ChildImportController::class, 'errors'])->name('children.import.errors');
+Route::post('/admin/children/import/{token}', [ChildImportController::class, 'confirm'])->name('children.import.confirm');
     /*
     |--------------------------------------------------------------------------
     | Admin Child Management
     |--------------------------------------------------------------------------
     */
-
+Route::get('/admin/children/export', [ChildController::class, 'export'])->name('children.export');
     Route::resource('/admin/children', ChildController::class);
 
 
@@ -198,7 +212,10 @@ Route::get('/admin/submissions/{submission}/export', [SubmissionController::clas
         [EventAttendanceController::class, 'scan']
     )->name('events.attendance.scan');
 
-
+Route::get(
+    '/admin/events/{event}/attendance/export',
+    EventAttendanceExportController::class
+)->name('events.attendance.export');
     /*
     |--------------------------------------------------------------------------
     | Admin Questionnaires

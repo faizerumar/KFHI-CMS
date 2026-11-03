@@ -325,11 +325,52 @@
             Review child profiles, school details, status, and available actions.
         </p>
 
-        <a href="{{ route('children.create') }}" class="add-child-btn">
-            <span aria-hidden="true">+</span>
-            Add New Child
-        </a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+    @if(auth()->user()->role === 'admin')
+  <a href="{{ route('qr.bulk', request()->only('gn_division')) }}" class="add-child-btn" style="background:#fff;color:#075b46"> QR Codes & ID Cards</a>
+        <a href="{{ route('children.import') }}" class="add-child-btn" style="background:#fff;color:#075b46"> Import CSV</a>
+    @endif
+    <a href="{{ route('children.create') }}" class="add-child-btn">
+        <span aria-hidden="true">+</span>
+        Add New Child
+    </a>
+</div>
     </div>
+
+      <form method="GET" action="{{ route('children.index') }}" class="children-filters">
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name, Child ID, GN division, school…">
+
+    <select name="gn_division" onchange="this.form.submit()">
+        <option value="">All GN divisions</option>
+        <option value="none" @selected(request('gn_division') === 'none')>No GN set</option>
+        @foreach($gnDivisions as $gn)
+            <option value="{{ $gn }}" @selected(strcasecmp((string) request('gn_division'), $gn) === 0)>{{ $gn }}</option>
+        @endforeach
+    </select>
+
+    <select name="status">
+        <option value="">All statuses</option>
+        <option value="active" @selected(request('status') === 'active')>Active</option>
+        <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
+    </select>
+
+    <button type="submit" class="add-child-btn">Search</button>
+
+    @if(request()->anyFilled(['search', 'status', 'gn_division']))
+        <a href="{{ route('children.index') }}" class="add-child-btn" style="background:#fff;color:#718096;border-color:#e3e9ee">Clear</a>
+    @endif
+
+    @if(auth()->user()->role === 'admin')
+        <a href="{{ route('children.export', request()->only(['search', 'status', 'gn_division'])) }}"
+           class="add-child-btn" style="background:#fff;color:#075b46">⬇ Export CSV</a>
+    @endif
+</form>
+  <style>
+      .children-page .children-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+      .children-page .children-filters input,.children-page .children-filters select{padding:11px 13px;border:1px solid #d7e1e8;border-radius:9px;font-size:13px;background:#fff}
+      .children-page .children-filters input{flex:1 1 280px;min-width:200px}
+      .children-page .children-filters select{max-width:230px}
+  </style>
 
     <section class="children-card">
         <div class="table-heading">
@@ -337,7 +378,8 @@
                 <h2>Registered Children</h2>
                 <p>Child records currently available in the system.</p>
             </div>
-            <span class="children-count">{{ $children->count() }} total</span>
+              <span class="children-count">{{ number_format($children->total()) }} total</span>
+                @include('partials.pagination', ['paginator' => $children])
         </div>
 
         <div class="table-wrapper">

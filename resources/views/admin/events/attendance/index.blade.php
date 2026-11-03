@@ -241,12 +241,19 @@
 </div>
 
 <div class="attendance-section">
-    <h2>
-        <span>Attendance List</span>
-        <span style="font-size: 12px; color: var(--muted, #718096); font-weight: normal;">
-            ({{ $attendances->count() }} records)
-        </span>
-    </h2>
+ <h2>
+    <span>Attendance List</span>
+    <span style="display:flex; align-items:center; gap:12px; font-size:12px; color: var(--muted, #718096); font-weight: normal;">
+        ({{ $attendances->count() }} records)
+        @if($attendances->count())
+            <a href="{{ route('events.attendance.export', $event) }}"
+               class="btn-theme-secondary"
+               style="color: var(--green, #07835e); border-color: var(--green, #07835e);">
+                ⬇ Export CSV
+            </a>
+        @endif
+    </span>
+</h2>
 
     @if($attendances->count())
         <div class="table-wrapper">

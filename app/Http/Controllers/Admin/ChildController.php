@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\QRCode;
 use App\Http\Controllers\Controller;
 use App\Models\Child;
 use App\Services\ChildCustomFieldService;
@@ -10,33 +11,91 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ChildController extends Controller
 {
-    public function index(Request $request): View
-    {
-        $query = Child::query();
-    
-        if ($request->filled('search')) {
-            $search = $request->search;
-    
-            $query->where(function ($q) use ($search) {
-                $q->where('child_code', 'like', "%{$search}%")
-                    ->orWhere('first_name', 'like', "%{$search}%")
-                    ->orWhere('middle_name', 'like', "%{$search}%")
-                    ->orWhere('last_name', 'like', "%{$search}%")
-                    ->orWhere('district', 'like', "%{$search}%");
-            });
+public function index(Request $request): View
+{
+    // The id tie-breaker keeps the order stable, because imported children share one timestamp.
+    $children = Child::applyFilters($request->only(['search', 'status', 'gn_division']))
+        ->orderByDesc('created_at')
+        ->orderByDesc('id')
+        ->paginate(25)
+        ->withQueryString();
+
+    $gnDivisions = Child::query()
+        ->whereNotNull('gn_division')
+        ->where('gn_division', '!=', '')
+        ->distinct()
+        ->orderBy('gn_division')
+        ->pluck('gn_division');
+
+    return view('admin.children.index', compact('children', 'gnDivisions'));
+}
+
+public function export(Request $request): StreamedResponse
+{
+    abort_unless(auth()->user()?->role === 'admin', 403);
+
+    $filters = $request->only(['search', 'status', 'gn_division']);
+
+    $gnSlug = (!empty($filters['gn_division']) && $filters['gn_division'] !== 'none')
+        ? Str::slug($filters['gn_division'])
+        : '';
+
+    $filename = 'children' . ($gnSlug ? '-' . $gnSlug : '') . '-' . now()->format('Y-m-d') . '.csv';
+
+    // One query for "who has an active QR", instead of one per child.
+    $activeQr = QRCode::where('status', 'active')->pluck('child_id')->flip();
+
+    return response()->streamDownload(function () use ($filters, $activeQr) {
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM for Excel (Sinhala / Tamil)
+
+        fputcsv($out, [
+            'Child Code', 'Full Name', 'Date of Birth', 'Gender', 'School', 'Grade',
+            'District', 'GN Division', 'Address', 'Status', 'QR Code',
+        ]);
+
+        $rows = Child::applyFilters($filters)
+            ->orderBy('gn_division')
+            ->orderBy('child_code')
+            ->orderBy('id')
+            ->lazy(500);
+
+        foreach ($rows as $c) {
+            $name = trim(implode(' ', array_filter([$c->first_name, $c->middle_name, $c->last_name])));
+
+            fputcsv($out, array_map([$this, 'safeCell'], [
+                $c->child_code,
+                $name,
+                $c->date_of_birth?->format('Y-m-d'),
+                ucfirst((string) $c->gender),
+                $c->school_name,
+                $c->grade,
+                $c->district,
+                $c->gn_division,
+                $c->address,
+                ucfirst((string) $c->status),
+                isset($activeQr[$c->id]) ? 'Yes' : 'No',
+            ]));
         }
-    
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-    
-        $children = $query->latest()->get();
-    
-        return view('admin.children.index', compact('children'));
+
+        fclose($out);
+    }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
+}
+
+/** Stops Excel running text that starts with = + - @ as a formula. */
+private function safeCell($value)
+{
+    if (is_string($value) && preg_match('/^[=+\-@\t\r]/', $value)) {
+        return "'" . $value;
     }
+
+    return $value;
+}
     public function create(ChildCustomFieldService $customFields): View
     {
         return view('admin.children.create', [
@@ -105,6 +164,12 @@ class ChildController extends Controller
                 'nullable',
                 'string',
                 'max:100',
+            ],
+
+            'gn_division' => [
+            'nullable',
+            'string',
+            'max:150',
             ],
     
             'notes' => [
